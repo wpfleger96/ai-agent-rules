@@ -25,16 +25,13 @@ PERSONAL_MARKERS: list[str] = [
     "gemini_cli.key",
     "escalates to will",
     "path resolution",
+    "learning-journal",
 ]
 
 # Files (relative to config/) that legitimately contain the given marker.
 MARKER_EXEMPTIONS: dict[str, set[str]] = {
     "gemini_cli.key": {
         "skills/code-reviewer/SKILL.md",
-    },
-    # The learn skill also finds a journal under the work laptop's Personal folder.
-    "development/personal": {
-        "profiles/skills/learn/SKILL.md",
     },
 }
 

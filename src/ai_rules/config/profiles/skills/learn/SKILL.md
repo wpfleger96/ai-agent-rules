@@ -16,7 +16,6 @@ allowed-tools: Agent, Bash, Edit, Glob, Grep, Read, WebFetch, WebSearch, Write
 
 - Arguments: `${ARGS}`
 - Today: !`date +%Y-%m-%d`
-- Journal checkout: !`sh -c 'for d in "$HOME/Development/learning-journal" "$HOME/Development/Personal/learning-journal" /home/user/learning-journal; do if [ -d "$d/.git" ]; then echo "$d"; exit 0; fi; done; echo NOT_FOUND'`
 - Current repo: !`sh -c 'top=$(git rev-parse --show-toplevel 2>/dev/null) && basename "$top" || echo NOT_IN_GIT_REPO'`
 
 # Learn
@@ -35,10 +34,11 @@ Learn mode (AGENTS.md → Learning Mode) is on for the whole skill. When the ski
 
 ## Step 0: Resolve the journal and the target
 
-**Journal.** Use the Journal checkout above. If it is `NOT_FOUND`:
-- If AGENTS.md names a journal remote, get a checkout as it says. If that fails, do not create a journal.
-- If AGENTS.md names no journal remote, run `git init ~/Development/learning-journal` and use that path.
-- If you still have no checkout, say once that this session runs without the journal (no recall of past sessions, nothing saved), and continue.
+**Journal.** The journal is optional. Look in AGENTS.md for a `## Learning Journal` section giving a local path and, optionally, a git remote.
+- No such section: run without a journal. Say once that this session has no recall of past sessions and saves nothing, and that adding a `## Learning Journal` section with a local path (and optionally a git remote) to AGENTS.md turns it on, for example through `agents_md` in `~/.ai-agent-rules-config.yaml`.
+- The path exists: use it.
+- The path is missing and a remote is named: clone the remote to the path. If that fails, run without a journal; never create one in its place.
+- The path is missing and no remote is named: `git init` the path and use it.
 
 With a checkout that has a remote (`git -C <journal> remote` prints one), run `git -C <journal> pull --rebase --quiet` before reading anything.
 

@@ -364,6 +364,17 @@ settings_overrides:
     model: "claude-sonnet-4-6"
 ```
 
+The `learn` skill can keep an optional journal of your learning sessions in a git repo. To turn it on, add a `Learning Journal` section through `agents_md`. The remote is optional: without one, the skill runs `git init` on the path and never pulls or pushes.
+
+```yaml
+# ~/.ai-agent-rules-config.yaml
+agents_md: |
+  ## Learning Journal
+
+  - **Local path:** `~/notes/my-journal`
+  - **Remote:** `https://github.com/<you>/my-journal`
+```
+
 ### Plugin Management
 
 Specify Claude Code plugins declaratively in your profile or user config:

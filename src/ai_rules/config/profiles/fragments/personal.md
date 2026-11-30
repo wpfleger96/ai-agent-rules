@@ -53,4 +53,6 @@ Signed-off-by: Will Pfleger <email>
 
 ## Learning Journal
 
-**Journal remote:** `wpfleger96/learning-journal`. When the `learn` skill finds no local journal checkout, attach this repo in a cloud session with an add-repo tool and clone it as that tool instructs; otherwise clone `https://github.com/wpfleger96/learning-journal` to the path given by GitHub Path Resolution. Use the clone instead of creating an empty journal.
+- **Remote:** `https://github.com/wpfleger96/learning-journal`
+- **Local path:** the path GitHub Path Resolution gives for `learning-journal`.
+- **Cloud sessions:** with an add-repo tool, attach `wpfleger96/learning-journal`, clone it as that tool instructs, and use that path instead.
