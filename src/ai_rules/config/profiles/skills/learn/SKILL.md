@@ -6,7 +6,7 @@ version: 1.0.0
 description: >-
   Build and keep a durable mental model of a repo, technology, concept, paper,
   or code change (PR or branch) by making the user predict, recall, and explain
-  before the agent answers. Resumes from a private journal and schedules spaced
+  before the agent answers. Resumes from an optional journal and schedules spaced
   reviews. With no argument, lists topics due for review.
 disable-model-invocation: true
 allowed-tools: Agent, Bash, Edit, Glob, Grep, Read, WebFetch, WebSearch, Write

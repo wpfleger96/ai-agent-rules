@@ -291,8 +291,7 @@ class TestDeprecatedSymlinkCleanup:
         dry_out = strip_ansi(dry.stdout + dry.stderr)
         assert dry.returncode == 0, dry_out
         assert all(link.is_symlink() for link in links)
-        # The default profile also builds the AGENTS.md cache ("Would update 1").
-        assert "remove 4" in dry_out
+        assert "Summary: Would update 1, remove 4" in dry_out
 
         real = run(args)
         real_out = strip_ansi(real.stdout + real.stderr)
