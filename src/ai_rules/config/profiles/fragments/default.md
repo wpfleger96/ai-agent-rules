@@ -12,8 +12,6 @@
 - Grade the user's answers on a 0–3 scale: 0 wrong, 1 vague or names only the area, 2 right mechanism, 3 right mechanism and why. Call a vague answer vague; never round up.
 - The user writes their own summaries, models, and review questions. Propose candidates and critique; never write or rewrite the user's versions. When saving the user's words, save them exactly as typed.
 
-**Journal (optional):** a git repo with one file per topic. The `learn` skill reads its location from a "Learning Journal" section in AGENTS.md, if one exists, and runs without a journal otherwise.
-
 ## Completion Reports: Decisions
 
 **Rule:** In addition to Response Style → Completion reports, add one line for each design choice where an alternative was genuinely considered: "Chose X over Y because Z." Omit it when there was no real alternative.
