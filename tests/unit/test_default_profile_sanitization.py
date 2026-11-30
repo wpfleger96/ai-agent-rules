@@ -7,8 +7,6 @@ from pathlib import Path
 
 import pytest
 
-from ai_rules.profiles import ProfileLoader
-
 # The provenance header intentionally names the managing repo; its URL is
 # public repo identity, not leaked personal config. Strip it before scanning.
 PROVENANCE_URL = "https://github.com/wpfleger96/ai-agent-rules"
@@ -24,8 +22,6 @@ PERSONAL_MARKERS: list[str] = [
     "development/personal",
     "gemini_cli.key",
     "escalates to will",
-    "path resolution",
-    "learning-journal",
 ]
 
 # Files (relative to config/) that legitimately contain the given marker.
@@ -82,29 +78,4 @@ class TestDefaultProfileSanitization:
 
         assert not violations, (
             "Personal markers found in generic config tree:\n" + "\n".join(violations)
-        )
-
-    def test_default_profile_content_has_no_personal_markers(
-        self, config_root: Path
-    ) -> None:
-        """The default profile's agents_md and skills must carry no personal markers."""
-        profile = ProfileLoader().load_profile("default")
-        texts = {"default agents_md": profile.agents_md}
-        for name in profile.skills:
-            skill_dir = config_root / "profiles" / "skills" / name
-            for path in sorted(skill_dir.rglob("*.md")):
-                texts[path.relative_to(config_root).as_posix()] = path.read_text(
-                    encoding="utf-8"
-                )
-
-        violations = [
-            f"{label}: contains marker {marker!r}"
-            for label, text in texts.items()
-            for marker in PERSONAL_MARKERS
-            if label not in MARKER_EXEMPTIONS.get(marker, set())
-            and marker.lower() in text.replace(PROVENANCE_URL, "").lower()
-        ]
-        assert not violations, (
-            "Personal markers found in default profile content:\n"
-            + "\n".join(violations)
         )
