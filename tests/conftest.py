@@ -195,5 +195,7 @@ def test_repo(tmp_path):
             "amp/AGENTS.md": "@~/AGENTS.md\n",
             "goose/config.yaml": "test: config",
             "goose/.goosehints": "@~/AGENTS.md\n",
+            # The default profile ships the learn skill, so every config tree needs it.
+            "profiles/skills/learn/SKILL.md": "# Learn\n",
         },
     )

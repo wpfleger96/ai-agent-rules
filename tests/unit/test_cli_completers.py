@@ -55,7 +55,8 @@ def test_build_cli_context_honors_facade_patch(tmp_path, monkeypatch, mock_home)
     from ai_rules.cli.components import STATUS_COMPONENTS
 
     config_dir = tmp_path / "facade-config"
-    config_dir.mkdir()
+    (config_dir / "profiles/skills/learn").mkdir(parents=True)
+    (config_dir / "profiles/skills/learn/SKILL.md").write_text("# Learn\n")
     monkeypatch.setattr(cli_facade, "get_config_dir", lambda: config_dir)
 
     cli_ctx = cli_facade.build_cli_context(STATUS_COMPONENTS, None, None)

@@ -36,11 +36,11 @@ Learn mode (AGENTS.md → Learning Mode) is on for the whole skill. When the ski
 ## Step 0: Resolve the journal and the target
 
 **Journal.** Use the Journal checkout above. If it is `NOT_FOUND`:
-- In a cloud session with an add-repo tool, attach `wpfleger96/learning-journal`, clone it as that tool instructs, and use that path.
-- Otherwise clone `https://github.com/wpfleger96/learning-journal` to the path given by GitHub Path Resolution in AGENTS.md.
+- If AGENTS.md names a journal remote, get a checkout as it says.
+- Otherwise run `git init ~/Development/learning-journal` and use that path.
 - If neither works, say once that this session runs without the journal (no recall of past sessions, nothing saved), and continue.
 
-With a checkout, run `git -C <journal> pull --rebase --quiet` before reading anything.
+With a checkout that has a remote (`git -C <journal> remote` prints one), run `git -C <journal> pull --rebase --quiet` before reading anything.
 
 **Target**, from `${ARGS}`:
 
@@ -145,6 +145,6 @@ Append the new session at the end of `## Sessions`; never edit past sessions. Ad
 - A code-change session does not change the schedule; it only adds misses and review questions to the repo's file.
 - Set `Next review` = today + interval.
 
-**Commit:** `git -C <journal> add <file>`, commit with `learn(<topic-slug>): <session kind> <date>`, then `git -C <journal> pull --rebase --quiet` and push. If any git step fails, report the failure and print the session section so nothing is lost. Never claim it was saved.
+**Commit:** `git -C <journal> add <file>`, commit with `learn(<topic-slug>): <session kind> <date>`, then, if the journal has a remote, `git -C <journal> pull --rebase --quiet` and push. If any git step fails, report the failure and print the session section so nothing is lost. Never claim it was saved.
 
 End with one line: what was saved and the next review date.

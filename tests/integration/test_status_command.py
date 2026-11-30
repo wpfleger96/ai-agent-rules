@@ -120,6 +120,7 @@ class TestStatusCacheValidation:
         shared = SharedAgent(test_repo, config)
         for agent in [amp, claude, codex, gemini, goose]:
             agent.build_merged_settings()
+        shared.build_merged_agents_md()
         for agent in [amp, claude, codex, gemini, goose, shared]:
             for target, source in agent.symlinks:
                 target_path = Path(str(target).replace("~", str(mock_home)))
@@ -151,6 +152,7 @@ class TestStatusCacheValidation:
         shared = SharedAgent(test_repo, config)
         for agent in [amp, claude, codex, gemini, goose]:
             agent.build_merged_settings()
+        shared.build_merged_agents_md()
         for agent in [amp, claude, codex, gemini, goose, shared]:
             for target, source in agent.symlinks:
                 target_path = Path(str(target).replace("~", str(mock_home)))

@@ -1,5 +1,8 @@
 name: default
-description: Default configuration (no overrides)
+description: Default configuration for all users
+agents_md_file: fragments/default.md
+skills:
+  - learn
 marketplaces:
   - name: cc-marketplace
     source: ananddtyagi/cc-marketplace
