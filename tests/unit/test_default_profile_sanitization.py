@@ -24,6 +24,7 @@ PERSONAL_MARKERS: list[str] = [
     "development/personal",
     "gemini_cli.key",
     "escalates to will",
+    "path resolution",
 ]
 
 # Files (relative to config/) that legitimately contain the given marker.

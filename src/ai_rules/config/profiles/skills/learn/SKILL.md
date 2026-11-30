@@ -36,9 +36,9 @@ Learn mode (AGENTS.md → Learning Mode) is on for the whole skill. When the ski
 ## Step 0: Resolve the journal and the target
 
 **Journal.** Use the Journal checkout above. If it is `NOT_FOUND`:
-- If AGENTS.md names a journal remote, get a checkout as it says.
-- Otherwise run `git init ~/Development/learning-journal` and use that path.
-- If neither works, say once that this session runs without the journal (no recall of past sessions, nothing saved), and continue.
+- If AGENTS.md names a journal remote, get a checkout as it says. If that fails, do not create a journal.
+- If AGENTS.md names no journal remote, run `git init ~/Development/learning-journal` and use that path.
+- If you still have no checkout, say once that this session runs without the journal (no recall of past sessions, nothing saved), and continue.
 
 With a checkout that has a remote (`git -C <journal> remote` prints one), run `git -C <journal> pull --rebase --quiet` before reading anything.
 
