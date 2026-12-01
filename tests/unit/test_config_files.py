@@ -227,7 +227,6 @@ PROVENANCE_MARKDOWN_FILES = [
     "codex/AGENTS.md",
     "gemini/GEMINI.md",
     "amp/AGENTS.md",
-    "goose/.goosehints",
 ]
 
 

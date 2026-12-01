@@ -194,6 +194,5 @@ def test_repo(tmp_path):
             "amp/settings.json": '{"amp.anthropic.thinking.enabled": true, "amp.showCosts": true}',
             "amp/AGENTS.md": "@~/AGENTS.md\n",
             "goose/config.yaml": "test: config",
-            "goose/.goosehints": "@~/AGENTS.md\n",
         },
     )

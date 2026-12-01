@@ -5,7 +5,12 @@ import pytest
 from ai_rules.agents.claude import ClaudeAgent
 from ai_rules.agents.goose import GooseAgent
 from ai_rules.config import Config
-from ai_rules.symlinks import create_symlink, remove_symlink
+from ai_rules.symlinks import (
+    create_file_copy,
+    create_symlink,
+    remove_file_copy,
+    remove_symlink,
+)
 
 
 @pytest.mark.integration
@@ -59,6 +64,8 @@ class TestUninstallSafety:
 
         for agent in [claude, goose]:
             for target, source in agent.symlinks:
+                if target.expanduser() in agent.copy_mode_targets:
+                    continue
                 target_path = Path(str(target).replace("~", str(mock_home)))
                 create_symlink(target_path, source, force=False, dry_run=False)
 
@@ -69,7 +76,6 @@ class TestUninstallSafety:
             mock_home / ".claude" / "commands" / "test-command.md",
         ]
         goose_files = [
-            mock_home / ".config" / "goose" / ".goosehints",
             mock_home / ".config" / "goose" / "config.yaml",
         ]
 
@@ -78,6 +84,8 @@ class TestUninstallSafety:
 
         for agent in [claude, goose]:
             for target, _source in agent.symlinks:
+                if target.expanduser() in agent.copy_mode_targets:
+                    continue
                 target_path = Path(str(target).replace("~", str(mock_home)))
                 remove_symlink(target_path, force=True)
 
@@ -101,3 +109,31 @@ class TestUninstallSafety:
         for source in source_files:
             assert source.exists()
             assert not source.is_symlink()
+
+
+@pytest.mark.integration
+class TestGooseHintsUninstallSafety:
+    def test_hand_written_goosehints_backed_up_on_install_and_kept_on_uninstall(
+        self, test_repo, mock_home
+    ):
+        hints = mock_home / ".config" / "goose" / ".goosehints"
+        hints.parent.mkdir(parents=True)
+        hints.write_text("my own hints\n")
+        (test_repo / "AGENTS.md").write_text(
+            "<!-- This file is managed by ai-agent-rules. Do not edit manually. -->\n"
+        )
+        goose = GooseAgent(test_repo, Config())
+        target, source = next(
+            (t, s) for t, s in goose.symlinks if t.name == ".goosehints"
+        )
+
+        create_file_copy(target, source, force=True, dry_run=False)
+        backups = list(hints.parent.glob(".goosehints.ai-agent-rules-backup.*"))
+        assert len(backups) == 1
+        assert backups[0].read_text() == "my own hints\n"
+
+        hints.write_text("edited by hand again\n")
+        removed, _ = remove_file_copy(target, force=True)
+
+        assert not removed
+        assert hints.read_text() == "edited by hand again\n"

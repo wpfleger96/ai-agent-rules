@@ -10,7 +10,7 @@ from ai_rules.agents.goose import GooseAgent
 from ai_rules.agents.shared import SharedAgent
 from ai_rules.cli.components.config import _is_specialized_path
 from ai_rules.config import Config
-from ai_rules.platform import Platform
+from ai_rules.platform import Platform, get_goose_config_dir
 from ai_rules.tools.statusline import StatuslineTool
 
 
@@ -174,6 +174,42 @@ class TestGooseAgent:
         assert "~/.config/goose/.goosehints" in targets
         assert "~/.config/goose/config.yaml" in targets
         assert len(targets) == 2
+
+    def test_goosehints_source_without_agents_md_is_base_file(self, test_repo):
+        agent = GooseAgent(test_repo, Config(exclude_symlinks=[]))
+
+        sources = {t.name: s for t, s in agent.symlinks}
+
+        assert sources[".goosehints"] == test_repo / "AGENTS.md"
+
+    def test_goosehints_source_with_agents_md_is_merged_cache(self, test_repo):
+        config = Config(exclude_symlinks=[], agents_md="extra")
+        agent = GooseAgent(test_repo, config)
+
+        sources = {t.name: s for t, s in agent.symlinks}
+
+        assert sources[".goosehints"] == config.get_merged_agents_md_path()
+
+    def test_goosehints_copy_mode_target_is_hints_only(self, test_repo):
+        agent = GooseAgent(test_repo, Config())
+
+        assert agent.copy_mode_targets == {
+            (get_goose_config_dir() / ".goosehints").expanduser()
+        }
+
+    def test_config_yaml_read_existing_cache_ignores_live_file(
+        self, test_repo, mock_home, tmp_path
+    ):
+        agent = GooseAgent(test_repo, Config())
+        live = agent.settings_symlink_target.expanduser()
+        live.parent.mkdir(parents=True)
+        live.write_text("extensions:\n  live: {}\n")
+        cache = tmp_path / "cache.yaml"
+        cache.write_text("extensions:\n  cached: {}\n")
+
+        existing = agent._read_existing_cache(cache, "yaml")
+
+        assert existing == {"extensions": {"cached": {}}}
 
 
 @pytest.mark.unit

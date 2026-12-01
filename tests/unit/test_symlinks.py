@@ -706,6 +706,52 @@ class TestRemoveFileCopy:
 
 
 @pytest.mark.unit
+class TestGooseHintsFileCopy:
+    """Managed-header handling for non-JSON file copies."""
+
+    HEADER = "<!-- This file is managed by ai-agent-rules. Do not edit manually. -->\n"
+
+    def test_check_dangling_symlink_reports_not_copy(self, tmp_path):
+        target = tmp_path / ".goosehints"
+        target.symlink_to(tmp_path / "gone")
+        source = tmp_path / "AGENTS.md"
+        source.write_text(self.HEADER)
+
+        status, _ = check_file_copy(target, source)
+
+        assert status == "not_copy"
+
+    def test_managed_stale_copy_updates_without_backup(self, tmp_path):
+        target = tmp_path / ".goosehints"
+        target.write_text(self.HEADER + "old\n")
+        source = tmp_path / "AGENTS.md"
+        source.write_text(self.HEADER + "new\n")
+
+        result, _ = create_file_copy(target, source, force=False)
+
+        assert result == SymlinkResult.UPDATED
+        assert target.read_text() == self.HEADER + "new\n"
+        assert not list(tmp_path.glob("*.ai-agent-rules-backup.*"))
+
+    def test_remove_hand_written_copy_refuses(self, tmp_path):
+        target = tmp_path / ".goosehints"
+        target.write_text("mine\n")
+
+        removed, _ = remove_file_copy(target, force=True)
+
+        assert not removed
+        assert target.exists()
+
+    def test_remove_managed_copy_removes(self, tmp_path):
+        target = tmp_path / ".goosehints"
+        target.write_text(self.HEADER)
+
+        removed, _ = remove_file_copy(target, force=True)
+
+        assert removed
+        assert not target.exists()
+
+
 class TestWindowsPermissionError:
     """Test Windows-specific symlink permission error messaging."""
 

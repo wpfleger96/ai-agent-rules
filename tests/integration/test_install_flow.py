@@ -7,7 +7,17 @@ from ai_rules.agents.goose import GooseAgent
 from ai_rules.agents.shared import SharedAgent
 from ai_rules.config import Config
 from ai_rules.profiles import ProfileLoader
-from ai_rules.symlinks import create_symlink
+from ai_rules.symlinks import create_file_copy, create_symlink
+from ai_rules.targets.base import ConfigTarget
+
+
+def _install(agent: ConfigTarget, home: Path) -> None:
+    for target, source in agent.symlinks:
+        target_path = Path(str(target).replace("~", str(home)))
+        if target.expanduser() in agent.copy_mode_targets:
+            create_file_copy(target_path, source, force=True, dry_run=False)
+        else:
+            create_symlink(target_path, source, dry_run=False, force=False)
 
 
 @pytest.mark.integration
@@ -21,9 +31,7 @@ class TestInstallFlow:
         shared = SharedAgent(test_repo, config)
 
         for agent in [claude, goose, shared]:
-            for target, source in agent.symlinks:
-                target_path = Path(str(target).replace("~", str(mock_home)))
-                create_symlink(target_path, source, dry_run=False, force=False)
+            _install(agent, mock_home)
 
         claude_md = mock_home / ".claude" / "CLAUDE.md"
         assert claude_md.is_symlink()
@@ -39,8 +47,8 @@ class TestInstallFlow:
         assert claude_command.is_symlink()
 
         goose_hints = mock_home / ".config" / "goose" / ".goosehints"
-        assert goose_hints.is_symlink()
-        assert goose_hints.resolve() == (test_repo / "goose" / ".goosehints").resolve()
+        assert not goose_hints.is_symlink()
+        assert goose_hints.read_bytes() == (test_repo / "AGENTS.md").read_bytes()
 
         goose_config = mock_home / ".config" / "goose" / "config.yaml"
         assert goose_config.is_symlink()
@@ -208,9 +216,8 @@ class TestInstallFlow:
         shared = SharedAgent(test_repo, config)
         shared.build_merged_agents_md()
 
-        for target, source in shared.symlinks:
-            target_path = Path(str(target).replace("~", str(mock_home)))
-            create_symlink(target_path, source, dry_run=False, force=False)
+        for agent in [shared, GooseAgent(test_repo, config)]:
+            _install(agent, mock_home)
 
         agents_md = mock_home / "AGENTS.md"
         assert agents_md.is_symlink()
@@ -225,6 +232,10 @@ class TestInstallFlow:
         assert cache_content.startswith(base_content.rstrip("\n"))
         assert "\n\n" in cache_content
         assert "Extra content" in cache_content
+
+        goose_hints = mock_home / ".config" / "goose" / ".goosehints"
+        assert not goose_hints.is_symlink()
+        assert goose_hints.read_bytes() == expected_cache.read_bytes()
 
     def test_install_without_agents_md_profile_symlinks_to_base_config(
         self, test_repo, mock_home, tmp_path, monkeypatch
@@ -251,3 +262,59 @@ class TestInstallFlow:
 
         cache_file = mock_home / ".ai-agent-rules" / "cache" / "shared" / "AGENTS.md"
         assert not cache_file.exists()
+
+
+@pytest.mark.integration
+class TestGooseHintsCopy:
+    """~/.config/goose/.goosehints is a real copy of the resolved AGENTS.md."""
+
+    @pytest.fixture
+    def managed_repo(self, test_repo):
+        (test_repo / "AGENTS.md").write_text(
+            "<!-- This file is managed by ai-agent-rules. Do not edit manually. -->\n"
+            "# Rules\n"
+        )
+        return test_repo
+
+    @pytest.fixture
+    def hints(self, mock_home):
+        path = mock_home / ".config" / "goose" / ".goosehints"
+        path.parent.mkdir(parents=True)
+        return path
+
+    def test_install_without_agents_md_copies_base_file(self, managed_repo, mock_home):
+        _install(GooseAgent(managed_repo, Config()), mock_home)
+
+        hints = mock_home / ".config" / "goose" / ".goosehints"
+        assert not hints.is_symlink()
+        assert hints.read_bytes() == (managed_repo / "AGENTS.md").read_bytes()
+
+    @pytest.mark.parametrize("dangling", [False, True])
+    def test_install_over_legacy_symlink_writes_copy(
+        self, managed_repo, mock_home, hints, tmp_path, dangling
+    ):
+        legacy = tmp_path / "legacy-goosehints"
+        if not dangling:
+            legacy.write_text("@~/AGENTS.md\n")
+        hints.symlink_to(legacy)
+
+        _install(GooseAgent(managed_repo, Config()), mock_home)
+
+        assert not hints.is_symlink()
+        assert hints.read_bytes() == (managed_repo / "AGENTS.md").read_bytes()
+        assert not list(hints.parent.glob(".goosehints.ai-agent-rules-backup.*"))
+
+    def test_install_over_managed_copy_updates_without_backup(
+        self, managed_repo, mock_home, hints
+    ):
+        agent = GooseAgent(managed_repo, Config())
+        _install(agent, mock_home)
+        (managed_repo / "AGENTS.md").write_text(
+            "<!-- This file is managed by ai-agent-rules. Do not edit manually. -->\n"
+            "# Rules v2\n"
+        )
+
+        _install(agent, mock_home)
+
+        assert "Rules v2" in hints.read_text()
+        assert not list(hints.parent.glob(".goosehints.ai-agent-rules-backup.*"))

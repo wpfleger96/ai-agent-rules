@@ -845,6 +845,10 @@ class Config:
             return None
         return self.get_cache_dir() / "shared" / "AGENTS.md"
 
+    def get_agents_md_source(self, config_dir: Path) -> Path:
+        """Return the resolved AGENTS.md file installed for every agent."""
+        return self.get_merged_agents_md_path() or config_dir / "AGENTS.md"
+
     def merge_settings(
         self, agent: str, base_settings: dict[str, Any]
     ) -> dict[str, Any]:
