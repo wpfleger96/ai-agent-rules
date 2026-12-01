@@ -284,6 +284,17 @@ def _symlink_permission_error(e: Exception) -> tuple[SymlinkResult, str]:
     )
 
 
+MANAGED_HEADER = b"<!-- This file is managed by ai-agent-rules."
+
+
+def _is_managed_copy(path: Path) -> bool:
+    try:
+        with path.open("rb") as f:
+            return f.read(len(MANAGED_HEADER)) == MANAGED_HEADER
+    except OSError:
+        return False
+
+
 def create_file_copy(
     target_path: Path,
     source_path: Path,
@@ -304,18 +315,18 @@ def create_file_copy(
     if not pending and not source.exists():
         return (SymlinkResult.ERROR, f"Source file does not exist: {source}")
 
-    if target.exists() or target.is_symlink():
-        if target.is_symlink():
-            if dry_run:
-                pass  # will be reported as CREATED below
-            else:
-                target.unlink()
-        else:
-            try:
-                if target.read_bytes() == source.read_bytes():
-                    return (SymlinkResult.ALREADY_CORRECT, "Already correct (copy)")
-            except OSError:
-                pass
+    replaced_managed = False
+    if target.is_symlink():
+        if not dry_run:
+            target.unlink()  # dry run reports it as CREATED below
+    elif target.exists():
+        try:
+            if target.read_bytes() == source.read_bytes():
+                return (SymlinkResult.ALREADY_CORRECT, "Already correct (copy)")
+        except OSError:
+            pass
+        replaced_managed = _is_managed_copy(target)
+        if not replaced_managed:
             if not force:
                 response = console.input(
                     f"[yellow]?[/yellow] File {target} exists\n  Overwrite with copy? (y/N): "
@@ -328,11 +339,15 @@ def create_file_copy(
                 console.print(f"  {dim(f'Backed up to {backup}')}")
 
     if dry_run:
+        if replaced_managed:
+            return (SymlinkResult.UPDATED, f"Would update copy: {source} -> {target}")
         return (SymlinkResult.CREATED, f"Would copy: {source} -> {target}")
 
     target.parent.mkdir(parents=True, exist_ok=True)
     try:
         shutil.copy2(source, target)
+        if replaced_managed:
+            return (SymlinkResult.UPDATED, "Updated copy")
         return (SymlinkResult.CREATED, "Copied")
     except PermissionError as e:
         return (SymlinkResult.ERROR, f"Permission denied: {e}")
@@ -348,11 +363,11 @@ def check_file_copy(target_path: Path, expected_source: Path) -> tuple[str, str]
     target = target_path.expanduser()
     expected = expected_source.absolute()
 
-    if not target.exists():
-        return ("missing", "Not installed")
-
     if target.is_symlink():
         return ("not_copy", "Expected a managed copy but found a symlink")
+
+    if not target.exists():
+        return ("missing", "Not installed")
 
     try:
         if target.read_bytes() == expected.read_bytes():
@@ -364,7 +379,11 @@ def check_file_copy(target_path: Path, expected_source: Path) -> tuple[str, str]
 
 
 def remove_file_copy(target_path: Path, force: bool = False) -> tuple[bool, str]:
-    """Remove a managed file copy. Refuses to remove symlinks."""
+    """Remove a managed file copy. Refuses to remove symlinks.
+
+    Also refuses a non-JSON file lacking the managed header, so a hand-written
+    file is never deleted. JSON can't carry the header, so it is exempt.
+    """
     target = target_path.expanduser()
 
     if not target.exists():
@@ -372,6 +391,9 @@ def remove_file_copy(target_path: Path, force: bool = False) -> tuple[bool, str]
 
     if target.is_symlink():
         return (False, "Is a symlink, not a managed copy (refusing to delete)")
+
+    if target.suffix.lower() != ".json" and not _is_managed_copy(target):
+        return (False, "Not managed by ai-agent-rules (refusing to delete)")
 
     if not force:
         response = console.input(

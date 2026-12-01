@@ -96,7 +96,7 @@ src/ai_rules/
     ├── claude/         # Claude Code configs (CLAUDE.md, settings.json, mcps.json)
     ├── codex/          # Codex configs (config.toml)
     ├── gemini/         # Gemini configs (GEMINI.md, settings.json)
-    ├── goose/          # Goose configs (.goosehints, config.yaml)
+    ├── goose/          # Goose configs (config.yaml)
     ├── skills/         # **SHARED** skills (symlinked to Claude, Goose, Codex, Amp)
     │   ├── code-reviewer/, continue-crash/, handoff/, pr-creator/
     │   ├── rebase/, research/, session-search/, worktree-cleanup/
@@ -136,7 +136,8 @@ All AI tools inherit from `Agent` (`agents/base.py`). To add a new tool:
   - Auto-uninstalls orphaned plugins (previously managed by ai-agent-rules, removed from config)
   - Tracks managed plugins in `~/.claude/plugins/ai-agent-rules-managed.json`
   - Warns about manually-installed plugins not in config (doesn't auto-remove)
-- Agent-specific hints (CLAUDE.md, .goosehints) use `@~/AGENTS.md` to reference main file (token-saving)
+- Agent-specific hints (CLAUDE.md) use `@~/AGENTS.md` to reference main file (token-saving)
+- Goose gets a real copy of the resolved AGENTS.md at `~/.config/goose/.goosehints` (goose ignores hints files that resolve outside its config dir and never expands `~` in `@` includes)
 - **Managed-file provenance header** — every deployed non-JSON config source starts with `This file is managed by ai-agent-rules. Do not edit manually.` plus the repo URL (`#` comments for YAML/TOML, `<!-- -->` for markdown, `#` lines inside frontmatter for `SKILL.md`). JSON cannot carry comments, so JSON configs are exempt. Enforced by `TestManagedFileProvenance` in `tests/unit/test_config_files.py`
 
 ## Testing
@@ -184,7 +185,7 @@ just test-e2e                   # E2E only — runs real CLI as subprocess, no m
 
 5. **Package data dotfiles** - Dotfiles require explicit glob pattern:
    - `pyproject.toml`: `ai_rules = ["config/**/*", "config/**/.*"]`
-   - Second pattern needed for `.goosehints` and other dotfiles to be included in wheel
+   - Second pattern needed for dotfiles to be included in wheel
 
 6. **GitHub installs** - `setup --github` installs from HEAD of main branch, not tags:
    - Update checks use GitHub API tags

@@ -30,7 +30,6 @@ def e2e_config_dir(tmp_path, config_tree_writer):
             "amp/AGENTS.md": "",
             "amp/settings.json": '{"test": true}',
             "goose/config.yaml": "test: e2e\n",
-            "goose/.goosehints": "",
             "profiles/default.yaml": "name: default\nagents:\n  - claude\n  - codex\n",
         },
     )

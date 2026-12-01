@@ -158,7 +158,6 @@ def build_config_dir(
     goose_dir = config_dir / "goose"
     goose_dir.mkdir(exist_ok=True)
     (goose_dir / "config.yaml").write_text("test: e2e\n", encoding="utf-8")
-    (goose_dir / ".goosehints").write_text("# Goose hints\n", encoding="utf-8")
 
     if with_skills:
         skill_dir = config_dir / "skills" / "demo-skill"

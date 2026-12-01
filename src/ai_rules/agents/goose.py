@@ -27,11 +27,16 @@ class GooseAgent(Agent):
         # Resolved at runtime: the Goose config dir is platform-specific.
         return get_goose_config_dir() / "config.yaml"
 
+    @property
+    def copy_mode_targets(self) -> set[Path]:
+        # Goose ignores hints files that resolve outside its config dir.
+        return {(get_goose_config_dir() / ".goosehints").expanduser()}
+
     def _instruction_symlinks(self) -> list[tuple[Path, Path]]:
         return [
             (
                 get_goose_config_dir() / ".goosehints",
-                self.config_dir / "goose" / ".goosehints",
+                self.config.get_agents_md_source(self.config_dir),
             )
         ]
 

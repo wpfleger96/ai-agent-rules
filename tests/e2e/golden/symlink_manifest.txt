@@ -9,7 +9,6 @@
 .config/agents/skills/demo-skill -> source
 .config/amp/AGENTS.md -> source
 .config/amp/settings.json -> cache
-.config/goose/.goosehints -> source
 .config/goose/config.yaml -> cache
 .config/goose/skills/demo-skill -> source
 .gemini/GEMINI.md -> source

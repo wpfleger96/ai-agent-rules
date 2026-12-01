@@ -317,7 +317,10 @@ class ConfigTarget(ABC):
         # For copy-mode agents (e.g. Gemini on Windows), read preserved
         # fields from the live target file so edits made by the agent
         # (after it destroyed the symlink and rewrote the file) survive.
-        if self.copy_mode_targets and self.settings_symlink_target:
+        if (
+            self.settings_symlink_target
+            and self.settings_symlink_target.expanduser() in self.copy_mode_targets
+        ):
             live_target = self.settings_symlink_target.expanduser()
             if live_target.exists() and not live_target.is_symlink():
                 live_settings = self._safe_load_config(live_target, fmt)
