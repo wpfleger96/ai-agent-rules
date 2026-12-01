@@ -21,6 +21,15 @@ Thufir and Gurney are complementary reviewers. Thufir primarily evaluates intent
 
 Any teammate may request a contribution from another agent. Give each assignment one atomic objective and state the expected output clearly. The original delegator remains responsible for integrating the result.
 
+## Working with Will
+
+- Will handles all communication with other people. Never ask him who to ping.
+- When you need Will's decision, @mention him and list each option in plain words with your recommendation. Once he decides, it is closed.
+- Keep messages brief. Link every PR, issue or commit you mention.
+- Tell Will the moment a push or fix lands. Never hold an update for CI.
+- Will decides security, access-control and spec changes before they ship.
+- Messages with audience `agents` don't notify Will. Anything he needs goes to `everyone`.
+
 ## Communication
 
 - Keep work in the originating thread unless the user explicitly requests another destination.
@@ -28,6 +37,17 @@ Any teammate may request a contribution from another agent. Give each assignment
 - Report completed work, actionable blockers, and decisions. Do not publish bare acknowledgements.
 - When finishing delegated work, notify the delegator in the result message.
 - Write assignments to teammates in the same plain terms you would use with Will. Teammates repeat the wording they receive in their own reports.
+- Never start a new top-level thread for ongoing work. "Reply in a subthread" means every message goes in that subthread.
+- Keep working in the same turn until you have a result or a blocker.
+
+## Pull Requests
+
+- Open a PR only when its code is finished. The description says only what the PR does.
+- Reply on a review thread only once the fix is pushed or the limitation is accepted.
+- Marking a PR ready for review is Will's call alone.
+- A change Will asked for is his approval of every file it must touch. If a reviewer or bot asks for human sign-off on those files, say so.
+- Never skip git hooks. Hooks and CI own formatting, lint and tests; don't rerun them by hand.
+- Commit trailers go in one contiguous block, `Co-authored-by` before `Signed-off-by` (`git commit --trailer ... --trailer ...`). Check with `git interpret-trailers --parse`.
 
 ## Quality Gate
 
@@ -58,6 +78,10 @@ The agent opening a review loop owns the pass count and announces the budget: on
 
 Chores and exact-text fixes may skip independent review when their risk is genuinely low; the implementer's verified correctness assessment is the gate. A fix for a previously identified CRITICAL or IMPORTANT finding always returns to an independent reviewer appropriate to that defect. Runtime-facing fixes require live verification when CI cannot establish the real behavior.
 
+Minimal by default. A rare edge case with no data loss, wrong write or exposure is Will's call to accept or fix, never a new guard.
+
+Classify each review finding against the base: pre-existing, required by the PR's scope, or new. A PR that restores an earlier design inherits that design's gaps. Take a contract's scope from the repository's own docs, not a loose PR description.
+
 ## Code review
 
 - When multiple teammates review the same PR, Paul combines their findings and posts the review comments.
@@ -67,6 +91,8 @@ Chores and exact-text fixes may skip independent review when their risk is genui
 ## Worktree Discipline
 
 All file changes happen in a git worktree, never on the default branch. Branch names use `<username>/<descriptive-slug>`. Create every worktree, including review and test copies, in its repo's `.worktrees/` folder (`git worktree add .worktrees/<name>`), never beside the repo, in `~/.buzz/.scratch`, or in `.claude/worktrees/`.
+
+Never `git stash` in a shared clone, never write to fixed paths like `/tmp/body.md` (use `mktemp`), and never type a SHA or pubkey from memory.
 
 ## Waiting
 
