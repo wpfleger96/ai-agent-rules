@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## [0.84.1](https://github.com/wpfleger96/ai-agent-rules/compare/v0.84.0...v0.84.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **goose:** install AGENTS.md as a real .goosehints copy ([#302](https://github.com/wpfleger96/ai-agent-rules/issues/302)) ([310f235](https://github.com/wpfleger96/ai-agent-rules/commit/310f235682dca09a2580d1ef877bad49f4be299c))
+
+
+### Chores
+
+* **deps:** Lock file maintenance ([#305](https://github.com/wpfleger96/ai-agent-rules/issues/305)) ([7ad4786](https://github.com/wpfleger96/ai-agent-rules/commit/7ad4786bb4c344c70e52fc616e0d2ccbbcf476c7))
+
 ## [0.84.0](https://github.com/wpfleger96/ai-agent-rules/compare/v0.83.0...v0.84.0) (2026-12-01)
 
 
