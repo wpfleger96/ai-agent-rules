@@ -375,6 +375,23 @@ class TestGeminiAgentWindowsCopyMode:
 
         assert agent.copy_mode_targets == set()
 
+    def test_read_existing_cache_on_windows_reads_live_preserved_fields(
+        self, test_repo, mock_home, tmp_path, monkeypatch
+    ):
+        monkeypatch.setattr(
+            "ai_rules.platform.detect_platform", lambda: Platform.WINDOWS
+        )
+        agent = GeminiAgent(test_repo, Config(exclude_symlinks=[]))
+        live = agent.settings_symlink_target.expanduser()
+        live.parent.mkdir(parents=True)
+        live.write_text('{"ide": {"live": true}}')
+        cache = tmp_path / "cache.json"
+        cache.write_text('{"ide": {"cached": true}, "name": "x"}')
+
+        existing = agent._read_existing_cache(cache, "json")
+
+        assert existing == {"ide": {"live": True}, "name": "x"}
+
 
 @pytest.mark.unit
 @pytest.mark.agents

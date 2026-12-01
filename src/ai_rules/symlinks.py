@@ -316,25 +316,17 @@ def create_file_copy(
         return (SymlinkResult.ERROR, f"Source file does not exist: {source}")
 
     replaced_managed = False
-    if target.exists() or target.is_symlink():
-        if target.is_symlink():
-            if dry_run:
-                pass  # will be reported as CREATED below
-            else:
-                target.unlink()
-        elif _is_managed_copy(target):
-            try:
-                if target.read_bytes() == source.read_bytes():
-                    return (SymlinkResult.ALREADY_CORRECT, "Already correct (copy)")
-            except OSError:
-                pass
-            replaced_managed = True
-        else:
-            try:
-                if target.read_bytes() == source.read_bytes():
-                    return (SymlinkResult.ALREADY_CORRECT, "Already correct (copy)")
-            except OSError:
-                pass
+    if target.is_symlink():
+        if not dry_run:
+            target.unlink()  # dry run reports it as CREATED below
+    elif target.exists():
+        try:
+            if target.read_bytes() == source.read_bytes():
+                return (SymlinkResult.ALREADY_CORRECT, "Already correct (copy)")
+        except OSError:
+            pass
+        replaced_managed = _is_managed_copy(target)
+        if not replaced_managed:
             if not force:
                 response = console.input(
                     f"[yellow]?[/yellow] File {target} exists\n  Overwrite with copy? (y/N): "
@@ -400,7 +392,7 @@ def remove_file_copy(target_path: Path, force: bool = False) -> tuple[bool, str]
     if target.is_symlink():
         return (False, "Is a symlink, not a managed copy (refusing to delete)")
 
-    if target.suffix != ".json" and not _is_managed_copy(target):
+    if target.suffix.lower() != ".json" and not _is_managed_copy(target):
         return (False, "Not managed by ai-agent-rules (refusing to delete)")
 
     if not force:

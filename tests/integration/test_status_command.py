@@ -14,7 +14,7 @@ from ai_rules.agents.goose import GooseAgent
 from ai_rules.agents.shared import SharedAgent
 from ai_rules.cli import main
 from ai_rules.config import Config
-from ai_rules.symlinks import create_symlink
+from ai_rules.symlinks import create_file_copy, create_symlink
 
 
 @pytest.mark.integration
@@ -123,7 +123,10 @@ class TestStatusCacheValidation:
         for agent in [amp, claude, codex, gemini, goose, shared]:
             for target, source in agent.symlinks:
                 target_path = Path(str(target).replace("~", str(mock_home)))
-                create_symlink(target_path, source, force=False, dry_run=False)
+                if target.expanduser() in agent.copy_mode_targets:
+                    create_file_copy(target_path, source, force=True, dry_run=False)
+                else:
+                    create_symlink(target_path, source, force=False, dry_run=False)
 
         assert not ClaudeAgent(test_repo, config).is_cache_stale()
 
@@ -154,7 +157,10 @@ class TestStatusCacheValidation:
         for agent in [amp, claude, codex, gemini, goose, shared]:
             for target, source in agent.symlinks:
                 target_path = Path(str(target).replace("~", str(mock_home)))
-                create_symlink(target_path, source, force=False, dry_run=False)
+                if target.expanduser() in agent.copy_mode_targets:
+                    create_file_copy(target_path, source, force=True, dry_run=False)
+                else:
+                    create_symlink(target_path, source, force=False, dry_run=False)
 
         result = runner.invoke(
             main, ["status"], catch_exceptions=False, env={"HOME": str(mock_home)}
@@ -192,7 +198,10 @@ class TestStatusCacheValidation:
         for agent in [claude, goose, shared]:
             for target, source in agent.symlinks:
                 target_path = Path(str(target).replace("~", str(mock_home)))
-                create_symlink(target_path, source, force=False, dry_run=False)
+                if target.expanduser() in agent.copy_mode_targets:
+                    create_file_copy(target_path, source, force=True, dry_run=False)
+                else:
+                    create_symlink(target_path, source, force=False, dry_run=False)
 
         result = runner.invoke(main, ["status"], catch_exceptions=False)
         assert result.exit_code == 1
@@ -211,7 +220,7 @@ class TestStatusCacheValidation:
         from ai_rules.agents.goose import GooseAgent
         from ai_rules.agents.shared import SharedAgent
         from ai_rules.config import Config
-        from ai_rules.symlinks import create_symlink
+        from ai_rules.symlinks import create_file_copy, create_symlink
 
         monkeypatch.setattr(ai_rules.cli, "get_config_dir", lambda: test_repo)
 
@@ -230,7 +239,10 @@ class TestStatusCacheValidation:
         for agent in [claude, goose, shared]:
             for target, source in agent.symlinks:
                 target_path = Path(str(target).replace("~", str(mock_home)))
-                create_symlink(target_path, source, force=False, dry_run=False)
+                if target.expanduser() in agent.copy_mode_targets:
+                    create_file_copy(target_path, source, force=True, dry_run=False)
+                else:
+                    create_symlink(target_path, source, force=False, dry_run=False)
 
         result = runner.invoke(main, ["status"], catch_exceptions=False)
         assert result.exit_code == 1
