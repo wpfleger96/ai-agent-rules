@@ -1,5 +1,24 @@
 # CHANGELOG
 
+## [0.84.0](https://github.com/wpfleger96/ai-agent-rules/compare/v0.83.0...v0.84.0) (2026-12-01)
+
+
+### Features
+
+* **skills:** ship learn skill and learning mode to all users ([#300](https://github.com/wpfleger96/ai-agent-rules/issues/300)) ([f9e2669](https://github.com/wpfleger96/ai-agent-rules/commit/f9e2669d19af4181a8692f3268b03bc1cdfc5922))
+
+
+### Chores
+
+* **buzz:** refresh Sietch Tabr backup as per-agent snapshots ([#299](https://github.com/wpfleger96/ai-agent-rules/issues/299)) ([f0b214b](https://github.com/wpfleger96/ai-agent-rules/commit/f0b214bae5f4ba01b365026c9de658c5c163c308))
+* **buzz:** refresh Sietch Tabr instructions and agent settings ([#301](https://github.com/wpfleger96/ai-agent-rules/issues/301)) ([b1c1fe1](https://github.com/wpfleger96/ai-agent-rules/commit/b1c1fe11ed60c39de64dd2063a40889f6f19fb0e))
+
+
+### Continuous Integration
+
+* sync shared files ([221288d](https://github.com/wpfleger96/ai-agent-rules/commit/221288dcbc871661e5172c4d72906456b484ad38))
+* sync shared files ([912e95a](https://github.com/wpfleger96/ai-agent-rules/commit/912e95acc47e108616063e39229e16c134874254))
+
 ## [0.83.0](https://github.com/wpfleger96/ai-agent-rules/compare/v0.82.0...v0.83.0) (2026-11-20)
 
 
