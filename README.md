@@ -364,6 +364,18 @@ settings_overrides:
     model: "claude-sonnet-4-6"
 ```
 
+The `learn` skill can keep an optional journal of your learning sessions in a git repo. To turn it on, add a `Learning Journal` section to your `agents_md` block, then run `ai-agent-rules install` so it reaches `~/AGENTS.md`. If the path doesn't exist, the skill clones the remote there, or runs `git init` on it when no remote is given.
+
+```yaml
+agents_md: |
+  # ...your other rules...
+
+  ## Learning Journal
+
+  - **Local path:** `~/notes/my-journal`
+  - **Remote (optional):** `https://github.com/<you>/my-journal`
+```
+
 ### Plugin Management
 
 Specify Claude Code plugins declaratively in your profile or user config:
@@ -403,7 +415,7 @@ src/ai_rules/config/
 ├── goose/                 # -> ~/.config/goose/
 ├── profiles/              # Built-in profiles (default, personal, work, cloud)
 │   └── fragments/         # Profile AGENTS.md fragment files (referenced via agents_md_file)
-└── skills/                # 8 shared skills -> multiple agent skill dirs
+└── skills/                # 9 shared skills -> multiple agent skill dirs
     └── */SKILL.md
 ```
 
