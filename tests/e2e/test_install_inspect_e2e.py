@@ -61,6 +61,7 @@ class TestRealInstallSymlinks:
             home / ".claude" / "CLAUDE.md": config / "claude" / "CLAUDE.md",
             home / ".codex" / "AGENTS.md": config / "codex" / "AGENTS.md",
             home / ".gemini" / "GEMINI.md": config / "gemini" / "GEMINI.md",
+            home / "AGENTS.md": config / "AGENTS.md",
         }
         for target, source in cases.items():
             assert target.is_symlink(), f"{target} is not a symlink"
@@ -68,23 +69,6 @@ class TestRealInstallSymlinks:
             assert target.read_text(encoding="utf-8") == source.read_text(
                 encoding="utf-8"
             )
-
-    def test_shared_agents_md_links_to_cache_with_default_fragment(
-        self, cli_with_toy_config
-    ):
-        """~/AGENTS.md links to the cache: base rules plus the default profile's fragment."""
-        run, home, config = cli_with_toy_config
-        _install(run, config)
-
-        link = home / "AGENTS.md"
-        assert link.is_symlink()
-        assert (
-            link.resolve()
-            == (home / ".ai-agent-rules/cache/shared/AGENTS.md").resolve()
-        )
-        text = link.read_text(encoding="utf-8")
-        assert text.startswith((config / "AGENTS.md").read_text(encoding="utf-8"))
-        assert "## Learning Mode" in text
 
     def test_settings_symlink_resolves_with_source_keys(self, cli_with_toy_config):
         """Merged settings keep the source keys and gain the managed marker path."""
@@ -291,7 +275,7 @@ class TestDeprecatedSymlinkCleanup:
         dry_out = strip_ansi(dry.stdout + dry.stderr)
         assert dry.returncode == 0, dry_out
         assert all(link.is_symlink() for link in links)
-        assert "Summary: Would update 1, remove 4" in dry_out
+        assert "Summary: Would remove 4" in dry_out
 
         real = run(args)
         real_out = strip_ansi(real.stdout + real.stderr)

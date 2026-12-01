@@ -5,7 +5,6 @@ Dry run mode - no changes will be made
   Would build settings cache: Codex CLI
   Would build settings cache: Gemini CLI
   Would build settings cache: Goose
-  Would build AGENTS.md cache
 
 
 Config Files
@@ -19,7 +18,7 @@ Config Files
   ✓ ~/.gemini/settings.json → <HOME>/.ai-agent-rules/cache/gemini/settings.json
   ✓ ~/.config/goose/.goosehints → <CONFIG>/goose/.goosehints
   ✓ ~/.config/goose/config.yaml → <HOME>/.ai-agent-rules/cache/goose/config.yaml
-  ✓ ~/AGENTS.md → <HOME>/.ai-agent-rules/cache/shared/AGENTS.md
+  ✓ ~/AGENTS.md → <CONFIG>/AGENTS.md
 
 Claude Extensions
 
@@ -30,4 +29,4 @@ Commands:
   ✓ <HOME>/.claude/commands/hello.md → <CONFIG>/claude/commands/hello.md
 
 
-Summary: Would create 21, update 6
+Summary: Would create 17, update 5

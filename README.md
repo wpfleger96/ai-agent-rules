@@ -364,15 +364,16 @@ settings_overrides:
     model: "claude-sonnet-4-6"
 ```
 
-The `learn` skill can keep an optional journal of your learning sessions in a git repo. To turn it on, add a `Learning Journal` section through `agents_md`. The remote is optional: without one, the skill runs `git init` on the path and never pulls or pushes.
+The `learn` skill can keep an optional journal of your learning sessions in a git repo. To turn it on, add a `Learning Journal` section to your `agents_md` block. If the path doesn't exist, the skill clones the remote there, or runs `git init` on it when no remote is given.
 
 ```yaml
-# ~/.ai-agent-rules-config.yaml
 agents_md: |
+  # ...your other rules...
+
   ## Learning Journal
 
   - **Local path:** `~/notes/my-journal`
-  - **Remote:** `https://github.com/<you>/my-journal`
+  - **Remote (optional):** `https://github.com/<you>/my-journal`
 ```
 
 ### Plugin Management
@@ -414,7 +415,7 @@ src/ai_rules/config/
 ├── goose/                 # -> ~/.config/goose/
 ├── profiles/              # Built-in profiles (default, personal, work, cloud)
 │   └── fragments/         # Profile AGENTS.md fragment files (referenced via agents_md_file)
-└── skills/                # 8 shared skills -> multiple agent skill dirs
+└── skills/                # 9 shared skills -> multiple agent skill dirs
     └── */SKILL.md
 ```
 

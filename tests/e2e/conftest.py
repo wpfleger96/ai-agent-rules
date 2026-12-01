@@ -32,8 +32,6 @@ def e2e_config_dir(tmp_path, config_tree_writer):
             "goose/config.yaml": "test: e2e\n",
             "goose/.goosehints": "",
             "profiles/default.yaml": "name: default\nagents:\n  - claude\n  - codex\n",
-            # The bundled default profile ships the learn skill.
-            "profiles/skills/learn/SKILL.md": "# Learn\n",
         },
     )
 

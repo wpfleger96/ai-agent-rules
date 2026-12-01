@@ -7,6 +7,8 @@ from pathlib import Path
 
 import pytest
 
+from ai_rules.profiles import ProfileLoader
+
 # The provenance header intentionally names the managing repo; its URL is
 # public repo identity, not leaked personal config. Strip it before scanning.
 PROVENANCE_URL = "https://github.com/wpfleger96/ai-agent-rules"
@@ -79,3 +81,8 @@ class TestDefaultProfileSanitization:
         assert not violations, (
             "Personal markers found in generic config tree:\n" + "\n".join(violations)
         )
+
+    def test_default_profile_contributes_no_agents_md(self) -> None:
+        """The default profile must not inject any agents_md content."""
+        profile = ProfileLoader().load_profile("default")
+        assert profile.agents_md == ""

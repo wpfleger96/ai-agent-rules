@@ -584,12 +584,3 @@ agents_md_file: fragments/../../outside.md
         loader = ProfileLoader(profiles_dir=profiles_dir)
         with pytest.raises(ProfileError, match="relative"):
             loader.load_profile("bad")
-
-
-@pytest.mark.unit
-@pytest.mark.parametrize("name", ["default", "personal", "work", "cloud"])
-def test_bundled_profile_includes_learn_once(name):
-    profile = ProfileLoader().load_profile(name)
-    assert "learn" in profile.skills
-    for heading in ("## Learning Mode", "## Completion Reports: Decisions"):
-        assert profile.agents_md.count(heading) == 1

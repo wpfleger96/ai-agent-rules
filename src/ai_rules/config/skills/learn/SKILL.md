@@ -2,7 +2,7 @@
 # This file is managed by ai-agent-rules. Do not edit manually.
 # https://github.com/wpfleger96/ai-agent-rules
 name: learn
-version: 1.0.0
+version: 1.1.0
 description: >-
   Build and keep a durable mental model of a repo, technology, concept, paper,
   or code change (PR or branch) by making the user predict, recall, and explain
@@ -34,13 +34,12 @@ Learn mode (AGENTS.md → Learning Mode) is on for the whole skill. When the ski
 
 ## Step 0: Resolve the journal and the target
 
-**Journal.** The journal is optional. Look in AGENTS.md for a `## Learning Journal` section giving a local path and, optionally, a git remote.
-- No such section: run without a journal. Say once that this session has no recall of past sessions and saves nothing, and that adding a `## Learning Journal` section with a local path (and optionally a git remote) to AGENTS.md turns it on, for example through `agents_md` in `~/.ai-agent-rules-config.yaml`.
-- The path exists: use it.
-- The path is missing and a remote is named: clone the remote to the path. If that fails, run without a journal; never create one in its place.
-- The path is missing and no remote is named: `git init` the path and use it.
+**Journal.** The journal is optional. Read the `## Learning Journal` section of the user's `~/AGENTS.md` (never a project's AGENTS.md); it gives a local path and, optionally, a git remote.
+- No such section: run without a journal. Say once that nothing is recalled or saved, and that adding the section through `agents_md` in `~/.ai-agent-rules-config.yaml` turns it on.
+- The path exists: use it only if `git -C <path> rev-parse --show-toplevel` prints that path; otherwise run without a journal and say why.
+- The path is missing: follow any instructions the section gives for getting a checkout. Otherwise, with a remote, run `git clone -- <remote> <path>`; if that fails, run without a journal and never create one. With no remote, `git init` the path.
 
-With a checkout that has a remote (`git -C <journal> remote` prints one), run `git -C <journal> pull --rebase --quiet` before reading anything.
+If `git -C <journal> rev-parse @{u}` succeeds, run `git -C <journal> pull --rebase --quiet` before reading anything.
 
 **Target**, from `${ARGS}`:
 
@@ -102,7 +101,7 @@ Then Save.
 
 ## Review (no argument)
 
-List topics whose `Next review` date is today or earlier, most overdue first, with the date of the last session and the latest recall score. If none are due, say so and list the next three upcoming. The user picks one; run Recall on it.
+With no journal, say there is nothing to review and ask for a topic. Otherwise list topics whose `Next review` date is today or earlier, most overdue first, with the date of the last session and the latest recall score. If none are due, say so and list the next three upcoming. The user picks one; run Recall on it.
 
 ## Save
 
@@ -145,6 +144,6 @@ Append the new session at the end of `## Sessions`; never edit past sessions. Ad
 - A code-change session does not change the schedule; it only adds misses and review questions to the repo's file.
 - Set `Next review` = today + interval.
 
-**Commit:** `git -C <journal> add <file>`, commit with `learn(<topic-slug>): <session kind> <date>`, then, if the journal has a remote, `git -C <journal> pull --rebase --quiet` and push. If any git step fails, report the failure and print the session section so nothing is lost. Never claim it was saved.
+**Commit:** `git -C <journal> add <file>` and `git -C <journal> commit -m "learn(<topic-slug>): <session kind> <date>" -- <file>`. If the journal has a remote, pull as in Step 0, then `git -C <journal> push -u origin HEAD`. If any git step fails, report the failure and print the session section so nothing is lost. Never claim it was saved.
 
 End with one line: what was saved and the next review date.

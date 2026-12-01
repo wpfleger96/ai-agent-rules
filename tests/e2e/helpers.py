@@ -168,13 +168,6 @@ def build_config_dir(
             encoding="utf-8",
         )
 
-    # The bundled default profile ships the learn skill, which install requires.
-    learn_dir = config_dir / "profiles" / "skills" / "learn"
-    learn_dir.mkdir(parents=True, exist_ok=True)
-    (learn_dir / "SKILL.md").write_text(
-        "---\nname: learn\ndescription: Learn\n---\n# Learn\n", encoding="utf-8"
-    )
-
     if mcps is not None:
         (config_dir / "mcps.json").write_text(json.dumps(mcps), encoding="utf-8")
 

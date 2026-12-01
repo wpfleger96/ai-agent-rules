@@ -67,22 +67,27 @@ def _summary_line(output: str) -> str:
 
 
 @pytest.mark.e2e
-def test_removed_user_agents_md_rebuilds_shared_cache_without_it(env):
-    """The default profile's fragment keeps the shared cache alive after the user's agents_md goes."""
+def test_removed_agents_md_cache_is_reported_then_removed(env):
     home, run, install, user_config = env
     user_config.write_text('version: 1\nagents_md: "# Extra"\n', encoding="utf-8")
     _ok(run([*install, *ONLY, "-y"]))
-    assert "# Extra" in (home / "AGENTS.md").read_text("utf-8")
+    shared_cache = _cache(home, "shared")
+    assert shared_cache.is_dir()
     user_config.write_text("version: 1\n", encoding="utf-8")
+    scoped = [*install, *ONLY, "--agents", "shared"]
 
-    real_out = _ok(run([*install, *ONLY, "--agents", "shared", "-y"]))
+    dry_out = _ok(run([*scoped, "--dry-run"]))
 
-    assert "orphaned cache" not in real_out
-    assert _cache(home, "shared").is_dir()
-    text = (home / "AGENTS.md").read_text("utf-8")
-    assert text.startswith("# Shared Agent Rules\n")
-    assert "## Learning Mode" in text
-    assert "# Extra" not in text
+    assert "Would remove orphaned cache: shared" in dry_out
+    assert "remove 1" in _summary_line(dry_out)
+    assert shared_cache.is_dir()
+
+    real_out = _ok(run([*scoped, "-y"]))
+
+    assert "Removed orphaned cache: shared" in real_out
+    assert "removed 1" in _summary_line(real_out)
+    assert not shared_cache.exists()
+    assert (home / "AGENTS.md").read_text("utf-8") == "# Shared Agent Rules\n"
 
 
 @pytest.mark.e2e
