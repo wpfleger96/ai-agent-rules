@@ -35,8 +35,8 @@ Learn mode (AGENTS.md → Learning Mode) is on for the whole skill. When the ski
 ## Step 0: Resolve the journal and the target
 
 **Journal.** The journal is optional. Read the `## Learning Journal` section of the user's `~/AGENTS.md` (never a project's AGENTS.md); it gives a local path and, optionally, a git remote.
-- No such section: run without a journal. Say once that nothing is recalled or saved, and that adding the section through `agents_md` in `~/.ai-agent-rules-config.yaml` turns it on.
-- The path exists: use it only if `git -C <path> rev-parse --show-toplevel` prints that path; otherwise run without a journal and say why.
+- No such section: run without a journal. Say once that nothing is recalled or saved, and that adding the section through `agents_md` in `~/.ai-agent-rules-config.yaml` turns it on, followed by `ai-agent-rules install`.
+- The path exists: use it only if `git -C <path> rev-parse --show-prefix` succeeds and prints an empty line (the repo's top level); otherwise run without a journal and say why.
 - The path is missing: follow any instructions the section gives for getting a checkout. Otherwise, with a remote, run `git clone -- <remote> <path>`; if that fails, run without a journal and never create one. With no remote, `git init` the path.
 
 If `git -C <journal> rev-parse @{u}` succeeds, run `git -C <journal> pull --rebase --quiet` before reading anything.
