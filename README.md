@@ -364,7 +364,7 @@ settings_overrides:
     model: "claude-sonnet-4-6"
 ```
 
-The `learn` skill can keep an optional journal of your learning sessions in a git repo. To turn it on, add a `Learning Journal` section to your `agents_md` block, then run `ai-agent-rules install` so it reaches `~/AGENTS.md`. If the path doesn't exist, the skill clones the remote there, or runs `git init` on it when no remote is given.
+The `learn` skill can keep an optional journal of your learning sessions in a git repo. To turn it on, add a `Learning Journal` section to your `agents_md` block, then run `ai-agent-rules install` so it reaches `~/AGENTS.md`. If the path doesn't exist, the skill clones the remote there, or runs `git init` on it when no remote is given. Chat apps have no `~/AGENTS.md`: put the same section in their custom instructions instead (`chat_agent_hints.md` does this). The skill's Step 0 documents the section's fields: **Remote**, **Local path**, and **Access** (a connector, tool, or steps for reaching the journal).
 
 ```yaml
 agents_md: |

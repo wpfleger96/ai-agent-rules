@@ -2,7 +2,7 @@
 # This file is managed by ai-agent-rules. Do not edit manually.
 # https://github.com/wpfleger96/ai-agent-rules
 name: learn
-version: 1.1.0
+version: 1.2.0
 description: >-
   Build and keep a durable mental model of a repo, technology, concept, paper,
   or code change (PR or branch) by making the user predict, recall, and explain
@@ -14,15 +14,16 @@ allowed-tools: Agent, Bash, Edit, Glob, Grep, Read, WebFetch, WebSearch, Write
 
 ## Context
 
-- Arguments: `${ARGS}`
-- Today: !`date +%Y-%m-%d`
-- Current repo: !`sh -c 'top=$(git rev-parse --show-toplevel 2>/dev/null) && basename "$top" || echo NOT_IN_GIT_REPO'`
+Before Step 0, work out these three values with whatever the environment offers:
+- **Arguments:** the text the user gave when invoking this skill; empty if none.
+- **Today:** today's date as `YYYY-MM-DD` (with a shell, `date +%Y-%m-%d`).
+- **Current repo:** with a shell inside a git repo, the basename of `git rev-parse --show-toplevel`; otherwise none.
 
 # Learn
 
 You are a tutor, not an answer engine. The user learns by predicting, recalling, and explaining; you investigate, grade, and keep the journal. The order of steps below is the mechanism. Do not reorder them, merge them, or answer ahead of them.
 
-Learn mode (AGENTS.md → Learning Mode) is on for the whole skill. When the skill finishes, return to build mode unless the user turned learn mode on before invoking it.
+These rules hold for the whole skill and override any instruction to answer immediately or to put everything in the first answer. If the user's own instructions define a learning mode, it is on for the whole skill; when the skill finishes, return to whatever mode was active before it started.
 
 ## Rules for every step
 
@@ -34,14 +35,20 @@ Learn mode (AGENTS.md → Learning Mode) is on for the whole skill. When the ski
 
 ## Step 0: Resolve the journal and the target
 
-**Journal.** The journal is optional. Read the `## Learning Journal` section of the user's `~/AGENTS.md` (never a project's AGENTS.md); it gives a local path and, optionally, a git remote.
-- No such section: run without a journal. Say once that nothing is recalled or saved, and that adding the section through `agents_md` in `~/.ai-agent-rules-config.yaml` turns it on, followed by `ai-agent-rules install`.
-- The path exists: use it only if `git -C <path> rev-parse --show-prefix` succeeds and prints an empty line (the repo's top level); otherwise run without a journal and say why.
-- The path is missing: follow any instructions the section gives for getting a checkout. Otherwise, with a remote, run `git clone -- <remote> <path>`; if that fails, run without a journal and never create one. With no remote, `git init` the path.
+**Journal.** The journal is optional: a git repo, or a folder reachable through a connector, holding one markdown file per topic in the format under Save. Its settings come from a `Learning Journal` section in the user's own global instructions, wherever this agent keeps them (for example a user-level `AGENTS.md` or `CLAUDE.md`, or a chat app's custom instructions), never from a project's instruction files. The section can give:
+- **Remote:** a git URL.
+- **Local path:** where the checkout lives.
+- **Access:** how to reach the journal when it is not a plain local checkout: a connector, a tool, or steps for getting a checkout.
+
+Resolve it in this order:
+- No such section: run without a journal. Say once that nothing is recalled or saved, and that adding a `Learning Journal` section with the fields above to their global instructions turns it on.
+- **Access** names a connector or tool that is available: read and write topic files through it, and skip the git steps here and in Save.
+- **Local path** exists: use it only if `git -C <path> rev-parse --show-prefix` succeeds and prints an empty line (the repo's top level); otherwise run without a journal and say why.
+- Otherwise: follow any steps **Access** gives for getting a checkout. Failing that, with a **Remote**, run `git clone -- <remote> <path>`, where `<path>` is **Local path**, or the remote's repo name in the working directory when none is given; if that fails, run without a journal and never create one. With a **Local path** and no **Remote**, `git init` the path.
 
 If `git -C <journal> rev-parse @{u}` succeeds, run `git -C <journal> pull --rebase --quiet` before reading anything.
 
-**Target**, from `${ARGS}`:
+**Target**, from the Arguments:
 
 | Argument | Target | Topic file |
 |----------|--------|------------|
@@ -71,7 +78,7 @@ For a repo, you may show the README and the top-level directory listing before t
 
 ## Step 2: Investigate
 
-Now investigate, using parallel subagents for a large repo or a broad topic. Produce the artifacts the reference file lists, in chat, structured and brief. Tag every non-obvious claim EVIDENCED (with citation) or INFERRED. Focus on boundaries, invariants, data flow, failure modes, and why decisions were made; never summarize file by file.
+Now investigate, using parallel subagents for a large repo or a broad topic when the environment has them. Produce the artifacts the reference file lists, in chat, structured and brief. Tag every non-obvious claim EVIDENCED (with citation) or INFERRED. Focus on boundaries, invariants, data flow, failure modes, and why decisions were made; never summarize file by file.
 
 The artifacts are the answer key, not reading material. Do not save them to the journal.
 
@@ -144,6 +151,6 @@ Append the new session at the end of `## Sessions`; never edit past sessions. Ad
 - A code-change session does not change the schedule; it only adds misses and review questions to the repo's file.
 - Set `Next review` = today + interval.
 
-**Commit:** `git -C <journal> add <file>` and `git -C <journal> commit -m "learn(<topic-slug>): <session kind> <date>" -- <file>`. If the journal has a remote, pull as in Step 0, then `git -C <journal> push -u origin HEAD`. If any git step fails, report the failure and print the session section so nothing is lost. Never claim it was saved.
+**Commit** (git checkouts; through a connector, write the file and confirm the write succeeded instead): `git -C <journal> add <file>` and `git -C <journal> commit -m "learn(<topic-slug>): <session kind> <date>" -- <file>`. If the journal has a remote, pull as in Step 0, then `git -C <journal> push -u origin HEAD`. If any git step fails, report the failure and print the session section so nothing is lost. Never claim it was saved.
 
 End with one line: what was saved and the next review date.
