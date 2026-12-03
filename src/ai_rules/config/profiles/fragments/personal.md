@@ -55,4 +55,4 @@ Signed-off-by: Will Pfleger <email>
 
 - **Remote:** `https://github.com/wpfleger96/learning-journal`
 - **Local path:** the path GitHub Path Resolution gives for `learning-journal`; in cloud sessions, `/home/user/learning-journal`.
-- **Cloud sessions without that path:** with an add-repo tool, attach `wpfleger96/learning-journal`, clone it as that tool instructs, and use that path.
+- **Access:** in cloud sessions without that path, attach `wpfleger96/learning-journal` with push access using an add-repo tool, clone it as that tool instructs, and use that path.

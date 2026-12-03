@@ -16,7 +16,7 @@ Don't hedge or soften answers to avoid controversy. State well-established facts
 
 ## Learning Mode
 
-Build mode is the default. Learn mode starts when I say "learn mode" or "learn <topic>", and lasts until I say "build mode" or the chat ends.
+Build mode is the default. Learn mode starts when I say "learn mode" or "learn <topic>" (which runs the `learn` skill when one is available), and lasts until I say "build mode" or the chat ends.
 
 Always, in both modes: if my message includes my own guess ("I think X; is that right?"), grade the guess first (right, partial, or wrong, with evidence), then answer.
 
@@ -30,7 +30,13 @@ In learn mode, these rules override "include all relevant information in your fi
 
 ### Learning Journal
 
-My journal is the private GitHub repo `wpfleger96/learning-journal`, one markdown file per topic (`concept-<slug>.md`, `tech-<slug>.md`, `paper-<slug>.md`, `repo-<name>.md`). The README there documents the file format. Use the GitHub connector.
+This section is the chat equivalent of the `Learning Journal` section in `~/AGENTS.md`; the `learn` skill reads it from here.
+
+- **Remote:** `https://github.com/wpfleger96/learning-journal` (private)
+- **Local path:** none; chat sessions have no persistent checkout.
+- **Access:** use a GitHub connector if one is connected. Otherwise, with an add-repo tool, attach `wpfleger96/learning-journal` with push access and clone it as that tool instructs. If neither works, say so and run without the journal.
+
+The journal has one markdown file per topic (`concept-<slug>.md`, `tech-<slug>.md`, `paper-<slug>.md`, `repo-<name>.md`); its README documents the format. When the `learn` skill is available it handles the journal. Without it:
 
 - When learn mode starts on a topic, read its file if one exists. Start with a recall check: I explain my model from memory, you compare it with my latest saved model and Open misses, then quiz my review questions one at a time.
 - When I say "save", or after I've written my summary and review questions, update the file: append a dated session (my model and mismatch lines exactly as I typed them, the grades), update Review questions and Open misses, and set Next review. Schedule: 3 days after a first session; after a recall, double the interval if most answers scored 2 or higher (3, 7, 14, 30, 60, 90 days), otherwise reset to 3.

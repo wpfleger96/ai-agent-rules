@@ -1,6 +1,6 @@
 # Target: Paper
 
-A paper, research report, or long technical document, including reports produced by the `research` skill. For the guesses to count, run Frame before the user reads the document closely.
+A paper, research report, or long technical document, including reports produced by a research agent or skill. For the guesses to count, run Frame before the user reads the document closely.
 
 ## Frame prompts
 
