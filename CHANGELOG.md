@@ -1,5 +1,24 @@
 # CHANGELOG
 
+## [0.85.0](https://github.com/wpfleger96/ai-agent-rules/compare/v0.84.1...v0.85.0) (2026-12-03)
+
+
+### Features
+
+* **skills:** make learn skill portable across agents and chat apps ([#308](https://github.com/wpfleger96/ai-agent-rules/issues/308)) ([c69aeed](https://github.com/wpfleger96/ai-agent-rules/commit/c69aeed7a8ba8bd41c9bdd7cc75688866541d1e0))
+
+
+### Chores
+
+* **deps:** Update astral-sh/setup-uv action to v10.4.0 ([#304](https://github.com/wpfleger96/ai-agent-rules/issues/304)) ([6c607af](https://github.com/wpfleger96/ai-agent-rules/commit/6c607af8caef74136151ebc872ff263050da7afa))
+
+
+### Continuous Integration
+
+* sync CI workflow ([9cf7769](https://github.com/wpfleger96/ai-agent-rules/commit/9cf7769865ab866b96c918ef57bdd8f6397ffcc3))
+* sync publish workflow ([f10a851](https://github.com/wpfleger96/ai-agent-rules/commit/f10a851037116377dee77f6971cb90b67a8c5d28))
+* sync release workflow ([8a01e46](https://github.com/wpfleger96/ai-agent-rules/commit/8a01e46eaafa9d5a42ce492811815793a1a8115c))
+
 ## [0.84.1](https://github.com/wpfleger96/ai-agent-rules/compare/v0.84.0...v0.84.1) (2026-12-01)
 
 
