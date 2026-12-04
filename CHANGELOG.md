@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## [0.86.0](https://github.com/wpfleger96/ai-agent-rules/compare/v0.85.0...v0.86.0) (2026-12-04)
+
+
+### Features
+
+* **skills:** add AI-tell checks to the writing-as-will skill ([#309](https://github.com/wpfleger96/ai-agent-rules/issues/309)) ([489d1e3](https://github.com/wpfleger96/ai-agent-rules/commit/489d1e399e22ac2374266d430e45a9582d7dafe5))
+
 ## [0.85.0](https://github.com/wpfleger96/ai-agent-rules/compare/v0.84.1...v0.85.0) (2026-12-03)
 
 
