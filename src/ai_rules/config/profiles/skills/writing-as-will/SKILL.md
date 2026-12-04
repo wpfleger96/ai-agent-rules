@@ -2,7 +2,7 @@
 # This file is managed by ai-agent-rules. Do not edit manually.
 # https://github.com/wpfleger96/ai-agent-rules
 name: writing-as-will
-version: 1.0.0
+version: 1.1.0
 description: Drafts or edits prose written as Will for human readers, in Will's voice. Use when writing Slack or Buzz messages for Will, PR descriptions, PR review comments, design docs, READMEs, or comments on docs that go out under his name.
 ---
 
@@ -27,6 +27,12 @@ Voice never changes the facts.
 - Keep exact names, identifiers, numbers, and links as given.
 - No profanity or stronger slang unless Will used it in the input.
 - If the input is uncertain, the draft stays uncertain. If it is settled, say it plainly.
+
+## Before drafting
+
+- **Match his real length.** Find Will's past writing in the same medium and match its length and level of detail. How much evidence you have doesn't set the length.
+- **Pick detail for the reader.** Dates, counts, IDs and quotes belong in research notes. Keep one only when the reader would act on it or the point fails without it.
+- **Make each example carry its point.** A reader should see what the example shows without a setup sentence. If it needs one, pick another example.
 
 ## Shared voice
 
@@ -70,7 +76,22 @@ Before finishing, cut words without cutting meaning.
 - Remove repetition, restated context, and obvious detail. In casual threads, cut repetition, not personality: keep small pieces like "haha", "I think", and "too".
 - Merge sentences that say the same thing twice.
 - Keep every distinction, caveat, and reason that survived the first draft.
-- Prefer commas, periods, colons, or parentheses over em dashes.
+- Prefer commas, periods, or parentheses over em dashes.
+- Run this pass and the AI check on every revision, including one-line edits.
+- After rewording, check each claim's strength against the source again. Tightening tends to turn "might" into "knew".
+- When working in Will's own wording, put it in the sentence it belongs in. Don't place it next to the old phrasing.
+
+## Sounds like AI
+
+Search the draft for each of these and rewrite every hit.
+- Contrast framing: "not X, but Y", "X, not just Y", "X rather than Y", "instead of". Say the positive claim alone.
+- Colon reveals and essay transitions: a vague setup, a colon, then the real point ("his reports work the same way: they…"). State the fact directly. A short label that opens a paragraph is fine.
+- Stock phrases in place of what happened: "consistently shows up", "earning its keep", "easy to work with", "invaluable", "goes above and beyond". Name the action.
+- Mirrored clauses: "he does A for me and I do B for him". Collapse them ("we review each other's PRs").
+- Echoes: two nearby sentences ending on the same idea, or one word used twice in a clause.
+- Three or more clauses chained with "and". Split them.
+- A writerly word where a plain one exists ("depth" for "expertise").
+- A pronoun whose referent is several words back ("before designing around them"). Name the thing.
 
 ## Avoid
 
