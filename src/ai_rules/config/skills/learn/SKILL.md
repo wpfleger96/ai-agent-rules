@@ -2,7 +2,7 @@
 # This file is managed by ai-agent-rules. Do not edit manually.
 # https://github.com/wpfleger96/ai-agent-rules
 name: learn
-version: 1.2.0
+version: 1.3.0
 description: >-
   Build and keep a durable mental model of a repo, technology, concept, paper,
   or code change (PR or branch) by making the user predict, recall, and explain
@@ -63,18 +63,18 @@ Slugs are lowercase and hyphenated. If the type is ambiguous, state the type you
 
 **Route:**
 - Code change → follow `references/change.md` instead of Steps 1–5, then Save.
-- Topic file exists → Recall, then ask whether to go deeper (new questions → Step 1) or stop (→ Save).
+- Topic file exists → Recall, then ask whether to go deeper (new questions → Step 1, starting from Unexplored) or stop (→ Save).
 - New topic → Step 1.
 
 ## Step 1: Frame
 
 Before any investigation, the user writes:
 1. Their current model of the target in a few sentences (for a brand-new topic, "none" is allowed).
-2. Three to five specific questions, each with a one-line guess. A 1–5 confidence per guess is optional; mention it once and don't ask again. Offer question ideas from the reference file if they are stuck, but the guesses are theirs.
+2. Three to five specific questions, each with a one-line guess. A 1–5 confidence per guess is optional; mention it once and don't ask again. If they are stuck, offer the map below or question ideas from the reference file, but the guesses are theirs.
 
 Do not proceed until each question has a specific guess. "No idea" is not a guess; ask for their best specific guess anyway. Wrong guesses still help later learning.
 
-For a repo, you may show the README and the top-level directory listing before the user writes their model. Nothing deeper.
+**Map.** Before the user writes their model, you may show a map of the target: the problem it solves and 4–8 named parts, each with the question it answers. Never the answers, mechanisms, or tradeoffs, and name each part by its question, not by a technique that gives the answer away. Show it when the user asks, when their model is "none", or when they cannot name questions; they may then take their questions from it. A repo's map is its README and top-level directory listing; a paper's is its title and abstract. The reference file says what the parts usually are.
 
 ## Step 2: Investigate
 
@@ -85,6 +85,8 @@ The artifacts are the answer key, not reading material. Do not save them to the 
 ## Step 3: Grade the predictions
 
 Grade each guess against the artifacts on the 0–3 scale, with evidence. If the user gave confidences, call out each guess rated 4 or 5 that scored 0 or 1: confident errors are the ones most worth correcting. For every guess graded 0 or 1, the user writes one line: "I thought X because Y; actually Z because W." Check each line for accuracy and say what is still wrong in it, without rewriting it.
+
+Then name the 1–3 most important things the artifacts show that no question touched, as questions without answers. These are the user's blind spots; they go under Unexplored in Save and seed the next session's questions.
 
 ## Step 4: Check by hand (repo and technology only)
 
@@ -128,6 +130,9 @@ Skip if there is no journal. Otherwise update the topic file, creating it from t
 ## Open misses
 - <the user's mismatch line or missed question, verbatim>
 
+## Unexplored
+- <blind-spot question from Step 3>
+
 ## Sessions
 ### YYYY-MM-DD: <frame | recall | change #123>
 **Model (user's words):**
@@ -143,7 +148,7 @@ Skip if there is no journal. Otherwise update the topic file, creating it from t
 
 Leave the Confidence cell blank when the user gave none.
 
-Append the new session at the end of `## Sessions`; never edit past sessions. Add new review questions and misses; remove misses cleared in Recall.
+Append the new session at the end of `## Sessions`; never edit past sessions. Add new review questions, misses, and blind spots; remove misses cleared in Recall and Unexplored entries the user asked in this session's Frame.
 
 **Schedule:**
 - After a first session: interval 3 days.

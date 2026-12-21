@@ -4,7 +4,7 @@ An idea or domain the user wants to reason with: an algorithm, a design pattern,
 
 ## Frame prompts
 
-The user's model should cover: the mechanism, the variables that matter, and where it applies. Question ideas if they are stuck:
+The user's model should cover: the mechanism, the variables that matter, and where it applies. Map parts are usually: the problem it solves, the mechanism's main steps, the variables and assumptions it depends on, when it fails, what it is confused with, and where it applies. Question ideas if they are stuck:
 
 - What is the mechanism, step by step?
 - Which variable or assumption, if changed, breaks it?

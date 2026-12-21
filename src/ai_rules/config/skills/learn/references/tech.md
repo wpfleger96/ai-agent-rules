@@ -4,7 +4,7 @@ A library, framework, language feature, protocol, or tool the user wants to use 
 
 ## Frame prompts
 
-The user's model should cover: what problem it solves, its core abstractions, and how it differs from the alternatives they know. Question ideas if they are stuck:
+The user's model should cover: what problem it solves, its core abstractions, and how it differs from the alternatives they know. Map parts are usually: the problem it solves, each core abstraction, the runtime or data model, failure semantics, configuration that changes behavior, and the alternatives it competes with. Question ideas if they are stuck:
 
 - What is the core abstraction, and what guarantee does it give?
 - What happens on failure (a crashed task, a lost connection, a partial write)?
