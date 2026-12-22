@@ -11,7 +11,7 @@ From the title and abstract only, the user writes what they expect the main clai
 - What is the most likely confound or limitation?
 - Would the result change what you do?
 
-## Artifacts (Step 2)
+## Artifacts (Step 1)
 
 1. The claims, each with its supporting evidence and effect size where reported.
 2. The method: design, sample, measures, comparison.

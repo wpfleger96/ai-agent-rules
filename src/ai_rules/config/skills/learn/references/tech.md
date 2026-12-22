@@ -11,7 +11,7 @@ The user's model should cover: what problem it solves, its core abstractions, an
 - When would you not use it, and what would you use instead?
 - What is the most common way people misuse it?
 
-## Artifacts (Step 2)
+## Artifacts (Step 1)
 
 1. Core abstractions and the guarantees each one provides, with links to official docs or source.
 2. The execution or data model: what actually happens at runtime, traced through one concrete example.

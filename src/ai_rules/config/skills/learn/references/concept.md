@@ -11,7 +11,7 @@ The user's model should cover: the mechanism, the variables that matter, and whe
 - What is it commonly confused with, and how do they differ?
 - Where does it apply in the user's own work?
 
-## Artifacts (Step 2)
+## Artifacts (Step 1)
 
 1. The mechanism, stated as a causal chain, with sources.
 2. Key variables and assumptions, and what happens when each is violated.
