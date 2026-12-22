@@ -4,14 +4,14 @@ A library, framework, language feature, protocol, or tool the user wants to use 
 
 ## Frame prompts
 
-The user's model should cover: what problem it solves, its core abstractions, and how it differs from the alternatives they know. Question ideas if they are stuck:
+The user's model should cover: what problem it solves, its core abstractions, and how it differs from the alternatives they know. Map parts are usually: the problem it solves, each core abstraction, the runtime or data model, failure semantics, configuration that changes behavior, and the alternatives it competes with. Question ideas if they are stuck:
 
 - What is the core abstraction, and what guarantee does it give?
 - What happens on failure (a crashed task, a lost connection, a partial write)?
 - When would you not use it, and what would you use instead?
 - What is the most common way people misuse it?
 
-## Artifacts (Step 2)
+## Artifacts (Step 1)
 
 1. Core abstractions and the guarantees each one provides, with links to official docs or source.
 2. The execution or data model: what actually happens at runtime, traced through one concrete example.

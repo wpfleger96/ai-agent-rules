@@ -2,7 +2,7 @@
 # This file is managed by ai-agent-rules. Do not edit manually.
 # https://github.com/wpfleger96/ai-agent-rules
 name: learn
-version: 1.2.0
+version: 1.3.0
 description: >-
   Build and keep a durable mental model of a repo, technology, concept, paper,
   or code change (PR or branch) by making the user predict, recall, and explain
@@ -30,7 +30,7 @@ These rules hold for the whole skill and override any instruction to answer imme
 - **One question per message, plain text.** Never offer answer options or multiple choice: recall must be free recall.
 - **Grade strictly** on the 0–3 scale: 0 wrong, 1 vague or names only the area, 2 right mechanism, 3 right mechanism and why. Quote the evidence for each grade (`file:line`, commit, or source link). Never round up.
 - **The user's words are the user's.** Summaries, models, mismatch lines, and review questions are written by the user. You propose and critique; you never write or rewrite them. Save them exactly as typed.
-- **No answer key before the attempt.** Until the user has committed to an answer, do not read, search, or print anything that reveals it.
+- **No answer key before the attempt.** You research before the user answers, but until they have committed to an answer, do not show or hint at anything that reveals it.
 - **Keep it short.** At most 5 predictions and 5 review questions per session. If the user says "stop", go straight to Save with what exists.
 
 ## Step 0: Resolve the journal and the target
@@ -63,28 +63,35 @@ Slugs are lowercase and hyphenated. If the type is ambiguous, state the type you
 
 **Route:**
 - Code change → follow `references/change.md` instead of Steps 1–5, then Save.
-- Topic file exists → Recall, then ask whether to go deeper (new questions → Step 1) or stop (→ Save).
+- Topic file exists → Recall, then ask whether to go deeper (new questions → Step 2, starting from Unexplored) or stop (→ Save).
 - New topic → Step 1.
 
-## Step 1: Frame
+## Step 1: Investigate
 
-Before any investigation, the user writes:
-1. Their current model of the target in a few sentences (for a brand-new topic, "none" is allowed).
-2. Three to five specific questions, each with a one-line guess. A 1–5 confidence per guess is optional; mention it once and don't ask again. Offer question ideas from the reference file if they are stuck, but the guesses are theirs.
+Research the target before asking the user anything about it. Tell them you are researching, and keep the findings to yourself. Use subagents when the environment has them, so their output doesn't give answers away, and run several in parallel for a large repo or a broad topic.
+
+Learn the target well enough to teach it: read the code, docs, or paper itself and other primary sources, and don't rely on memory, even for a topic you know. If you can't verify something, say so when it comes up. Prepare the artifacts the reference file lists, structured and brief. Tag every non-obvious claim EVIDENCED (with citation) or INFERRED. Focus on boundaries, invariants, data flow, failure modes, and why decisions were made; never summarize file by file.
+
+The artifacts are the answer key, not reading material. Show them only in Step 3, and do not save them to the journal.
+
+## Step 2: Frame
+
+The user writes:
+1. Their current model of the target in a few sentences (for a brand-new topic, "none" is allowed). For a repo, you may show the README and the top-level directory listing first.
+2. Three to five specific questions, each with a one-line guess. A 1–5 confidence per guess is optional; mention it once and don't ask again. If they are stuck, offer the map below or question ideas from the reference file, but the guesses are theirs.
 
 Do not proceed until each question has a specific guess. "No idea" is not a guess; ask for their best specific guess anyway. Wrong guesses still help later learning.
 
-For a repo, you may show the README and the top-level directory listing before the user writes their model. Nothing deeper.
-
-## Step 2: Investigate
-
-Now investigate, using parallel subagents for a large repo or a broad topic when the environment has them. Produce the artifacts the reference file lists, in chat, structured and brief. Tag every non-obvious claim EVIDENCED (with citation) or INFERRED. Focus on boundaries, invariants, data flow, failure modes, and why decisions were made; never summarize file by file.
-
-The artifacts are the answer key, not reading material. Do not save them to the journal.
+**Map.** When the user's model is "none", they cannot name questions, or they ask for it, use this order instead of asking for every guess up front:
+1. Show a map of the target: the problem it solves and the 4–8 parts the research shows matter most, each with the question it answers. Never include answers, mechanisms, or tradeoffs, and don't name a part after a technique that gives its answer away. The user may take their questions from it.
+2. Walk through one small, concrete worked example, so the user has something to reason from (for a repo, one simple request traced end to end; for a paper, one case of the problem it studies). It may reveal how that one case works, but don't use it to answer the map's questions.
+3. Take the chosen questions one at a time: the user guesses, you do Step 3 for that question, showing only the artifacts that answer it, then ask the next. After the last question, show the remaining artifacts and name the blind spots.
 
 ## Step 3: Grade the predictions
 
-Grade each guess against the artifacts on the 0–3 scale, with evidence. If the user gave confidences, call out each guess rated 4 or 5 that scored 0 or 1: confident errors are the ones most worth correcting. For every guess graded 0 or 1, the user writes one line: "I thought X because Y; actually Z because W." Check each line for accuracy and say what is still wrong in it, without rewriting it.
+If a question goes beyond your research, look it up now. Show the artifacts, then grade each guess against them on the 0–3 scale, with evidence. If the user gave confidences, call out each guess rated 4 or 5 that scored 0 or 1: confident errors are the ones most worth correcting. For every guess graded 0 or 1, the user writes one line: "I thought X because Y; actually Z because W." Check each line for accuracy and say what is still wrong in it, without rewriting it.
+
+Then name the 1–3 most important things the artifacts show that no question touched, as questions without answers. These are the user's blind spots; they go under Unexplored in Save and seed the next session's questions.
 
 ## Step 4: Check by hand (repo and technology only)
 
@@ -101,8 +108,8 @@ Then Save.
 
 ## Recall (topic file exists)
 
-1. Without showing the file, ask the user to explain their model of the topic from memory.
-2. Compare it with the latest saved model and the Open misses. Name what they dropped, what they got wrong, and what improved since last time.
+1. Do Step 1, focused on what the file covers, so you grade against the current source rather than old notes. Then, without showing the file or the findings, ask the user to explain their model of the topic from memory.
+2. Compare it with the research, the latest saved model, and the Open misses. If the source has changed since the last session, say what changed and don't count it as a miss. Name what they dropped, what they got wrong, and what improved since last time.
 3. Quiz the review questions one at a time, open misses first. Grade each answer.
 4. Remove an Open miss only when the user answers it at 2 or higher.
 
@@ -128,6 +135,9 @@ Skip if there is no journal. Otherwise update the topic file, creating it from t
 ## Open misses
 - <the user's mismatch line or missed question, verbatim>
 
+## Unexplored
+- <blind-spot question from Step 3>
+
 ## Sessions
 ### YYYY-MM-DD: <frame | recall | change #123>
 **Model (user's words):**
@@ -143,7 +153,7 @@ Skip if there is no journal. Otherwise update the topic file, creating it from t
 
 Leave the Confidence cell blank when the user gave none.
 
-Append the new session at the end of `## Sessions`; never edit past sessions. Add new review questions and misses; remove misses cleared in Recall.
+Append the new session at the end of `## Sessions`; never edit past sessions. Add new review questions, misses, and blind spots; remove misses cleared in Recall and Unexplored entries the user asked in this session's Frame.
 
 **Schedule:**
 - After a first session: interval 3 days.

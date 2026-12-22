@@ -11,7 +11,7 @@ The user's model should cover: the main components, how a typical request or job
 - What breaks if the core data model changes?
 - Why is the system split the way it is?
 
-## Artifacts (Step 2)
+## Artifacts (Step 1)
 
 1. A component diagram (Mermaid): the 3–7 main subsystems, their boundaries, and external dependencies.
 2. Two or three end-to-end traces of the most important flows, each step with `file:line`.
@@ -21,7 +21,7 @@ The user's model should cover: the main components, how a typical request or job
 6. Decision records: context, decision, alternatives, consequences. Mark each EVIDENCED (commit, PR, comment, doc) or INFERRED.
 7. Failure modes and blast radius.
 
-Then spot-check: ask the user to pick three claims from the artifacts and verify them in the code themselves. Agent maps are confidently incomplete.
+After showing the artifacts in Step 3, spot-check: ask the user to pick three claims from the artifacts and verify them in the code themselves. Agent maps are confidently incomplete.
 
 ## Review-question targets
 
