@@ -1,5 +1,31 @@
 # CHANGELOG
 
+## [0.87.0](https://github.com/wpfleger96/ai-agent-rules/compare/v0.86.0...v0.87.0) (2026-12-22)
+
+
+### Features
+
+* **learn:** research first and support unfamiliar topics ([#313](https://github.com/wpfleger96/ai-agent-rules/issues/313)) ([4b10e50](https://github.com/wpfleger96/ai-agent-rules/commit/4b10e500dbc406d8f0d8697051070783205d5407))
+
+
+### Chores
+
+* sync pre-commit hook ([4e902c9](https://github.com/wpfleger96/ai-agent-rules/commit/4e902c9fd5b20733424d58168230e117d602111c))
+
+
+### Continuous Integration
+
+* sync CI workflow ([b2da811](https://github.com/wpfleger96/ai-agent-rules/commit/b2da811f43dcb4b146a129c100de1110e8717896))
+* sync publish workflow ([376de20](https://github.com/wpfleger96/ai-agent-rules/commit/376de20689ecbe6245944eff686c0c99495eb25e))
+* sync release workflow ([1d54d86](https://github.com/wpfleger96/ai-agent-rules/commit/1d54d863411a2b89ea52f9bc62cc83283d1a106c))
+* sync shared files ([e7deb18](https://github.com/wpfleger96/ai-agent-rules/commit/e7deb1802ebf5a1537d331f686cf8b9b02d1646c))
+* sync shared files ([195b89f](https://github.com/wpfleger96/ai-agent-rules/commit/195b89fc720977b8ed036b6bb043ae9d2758f64b))
+
+
+### Documentation
+
+* update references to renamed shared CI workflow ([#312](https://github.com/wpfleger96/ai-agent-rules/issues/312)) ([dbaa4ce](https://github.com/wpfleger96/ai-agent-rules/commit/dbaa4ce361b3a8d4173691effea26793146dd83e))
+
 ## [0.86.0](https://github.com/wpfleger96/ai-agent-rules/compare/v0.85.0...v0.86.0) (2026-12-04)
 
 
