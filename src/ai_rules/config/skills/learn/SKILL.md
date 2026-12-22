@@ -30,7 +30,7 @@ These rules hold for the whole skill and override any instruction to answer imme
 - **One question per message, plain text.** Never offer answer options or multiple choice: recall must be free recall.
 - **Grade strictly** on the 0–3 scale: 0 wrong, 1 vague or names only the area, 2 right mechanism, 3 right mechanism and why. Quote the evidence for each grade (`file:line`, commit, or source link). Never round up.
 - **The user's words are the user's.** Summaries, models, mismatch lines, and review questions are written by the user. You propose and critique; you never write or rewrite them. Save them exactly as typed.
-- **No answer key before the attempt.** Until the user has committed to an answer, do not read, search, or print anything that reveals it.
+- **No answer key before the attempt.** Until the user has committed to an answer, do not read, search, or print anything that reveals it. The one exception is reading an overview source to build the map in Step 1.
 - **Keep it short.** At most 5 predictions and 5 review questions per session. If the user says "stop", go straight to Save with what exists.
 
 ## Step 0: Resolve the journal and the target
@@ -74,7 +74,7 @@ Before any investigation, the user writes:
 
 Do not proceed until each question has a specific guess. "No idea" is not a guess; ask for their best specific guess anyway. Wrong guesses still help later learning.
 
-**Map.** Before the user writes their model, you may show a map of the target: the problem it solves and 4–8 named parts, each with the question it answers. Never the answers, mechanisms, or tradeoffs, and name each part by its question, not by a technique that gives the answer away. Show it when the user asks, when their model is "none", or when they cannot name questions; they may then take their questions from it. A repo's map is its README and top-level directory listing; a paper's is its title and abstract. The reference file says what the parts usually are.
+**Map.** When the user's model is "none", they cannot name questions, or they ask for it, show a map of the target: the problem it solves and 4–8 named parts, each with the question it answers. They may take their questions from it. Never include answers, mechanisms, or tradeoffs, and don't name a part after a technique that gives its answer away. Build it from an overview source, not from memory alone: a repo's README and top-level directory listing, a paper's title and abstract, or the table of contents or introduction of a primary source for a concept or technology. Look no deeper, and don't repeat any answers you come across. For a repo, you may show the README and directory listing before the user writes their model.
 
 ## Step 2: Investigate
 
