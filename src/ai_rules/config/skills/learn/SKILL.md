@@ -30,7 +30,7 @@ These rules hold for the whole skill and override any instruction to answer imme
 - **One question per message, plain text.** Never offer answer options or multiple choice: recall must be free recall.
 - **Grade strictly** on the 0–3 scale: 0 wrong, 1 vague or names only the area, 2 right mechanism, 3 right mechanism and why. Quote the evidence for each grade (`file:line`, commit, or source link). Never round up.
 - **The user's words are the user's.** Summaries, models, mismatch lines, and review questions are written by the user. You propose and critique; you never write or rewrite them. Save them exactly as typed.
-- **No answer key before the attempt.** Until the user has committed to an answer, do not read, search, or print anything that reveals it. The one exception is reading an overview source to build the map in Step 1.
+- **No answer key before the attempt.** Until the user has committed to an answer, do not read, search, or print anything that reveals it. The one exception is the map in Step 1: research first, but show only the map and its worked example.
 - **Keep it short.** At most 5 predictions and 5 review questions per session. If the user says "stop", go straight to Save with what exists.
 
 ## Step 0: Resolve the journal and the target
@@ -74,11 +74,17 @@ Before any investigation, the user writes:
 
 Do not proceed until each question has a specific guess. "No idea" is not a guess; ask for their best specific guess anyway. Wrong guesses still help later learning.
 
-**Map.** When the user's model is "none", they cannot name questions, or they ask for it, show a map of the target: the problem it solves and 4–8 named parts, each with the question it answers. They may take their questions from it. Never include answers, mechanisms, or tradeoffs, and don't name a part after a technique that gives its answer away. Build it from an overview source, not from memory alone: a repo's README and top-level directory listing, a paper's title and abstract, or the table of contents or introduction of a primary source for a concept or technology. Look no deeper, and don't repeat any answers you come across. For a repo, you may show the README and directory listing before the user writes their model.
+**Map.** When the user's model is "none", they cannot name questions, or they ask for it, use this order instead of asking for every guess up front:
+1. Do the Step 2 research now, in a subagent when the environment has them so its output doesn't give answers away. Tell the user you are researching, and keep the findings to yourself.
+2. Show a map of the target: the problem it solves and the 4–8 parts the research shows matter most, each with the question it answers. Never include answers, mechanisms, or tradeoffs, and don't name a part after a technique that gives its answer away. The user may take their questions from it.
+3. Walk through one small, concrete worked example, so the user has something to reason from (for a repo, one simple request traced end to end; for a paper, one case of the problem it studies). It may reveal how that one case works, but don't use it to answer the map's questions.
+4. Take the chosen questions one at a time: the user guesses, you show that part's artifacts and grade the guess (Steps 2 and 3), then ask the next. Name blind spots after the last one.
+
+For a repo, you may show the README and top-level directory listing before the user writes their model, with or without a map.
 
 ## Step 2: Investigate
 
-Now investigate, using parallel subagents for a large repo or a broad topic when the environment has them. Produce the artifacts the reference file lists, in chat, structured and brief. Tag every non-obvious claim EVIDENCED (with citation) or INFERRED. Focus on boundaries, invariants, data flow, failure modes, and why decisions were made; never summarize file by file.
+Now investigate (after a map, this research is already done), using parallel subagents for a large repo or a broad topic when the environment has them. Learn the target well enough to teach it: read the code, docs, or paper itself and other primary sources, and don't rely on memory, even for a topic you know. If you can't verify something, say so. Produce the artifacts the reference file lists, in chat, structured and brief. Tag every non-obvious claim EVIDENCED (with citation) or INFERRED. Focus on boundaries, invariants, data flow, failure modes, and why decisions were made; never summarize file by file.
 
 The artifacts are the answer key, not reading material. Do not save them to the journal.
 
