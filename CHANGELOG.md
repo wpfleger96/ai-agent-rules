@@ -1,5 +1,23 @@
 # CHANGELOG
 
+## [0.87.1](https://github.com/wpfleger96/ai-agent-rules/compare/v0.87.0...v0.87.1) (2027-01-02)
+
+
+### Chores
+
+* **deps:** Lock file maintenance ([#315](https://github.com/wpfleger96/ai-agent-rules/issues/315)) ([30bff83](https://github.com/wpfleger96/ai-agent-rules/commit/30bff835709f89f2a8340d6b01c35a8185b0e5f1))
+* **deps:** Pin dependencies ([#314](https://github.com/wpfleger96/ai-agent-rules/issues/314)) ([e53d970](https://github.com/wpfleger96/ai-agent-rules/commit/e53d97052c8016e19c3d8d9bfca1a8d49365513c))
+
+
+### Continuous Integration
+
+* sync CI workflow ([6154b7d](https://github.com/wpfleger96/ai-agent-rules/commit/6154b7d7ae4bf0fc77547a5a0b2df351b7f2ca4b))
+* sync CI workflow ([feb68b8](https://github.com/wpfleger96/ai-agent-rules/commit/feb68b86cc078c1ef89fc9f69d9bb8baba5223f4))
+* sync publish workflow ([9df5828](https://github.com/wpfleger96/ai-agent-rules/commit/9df58281d50e7593dd380902ba4ff0a3c0af917d))
+* sync publish workflow ([c2a0ed4](https://github.com/wpfleger96/ai-agent-rules/commit/c2a0ed4791c538cd5dc36c50d8522563043063c1))
+* sync release workflow ([3476574](https://github.com/wpfleger96/ai-agent-rules/commit/3476574f243f41638b6b4e64b88b392c89d64ef5))
+* sync release workflow ([120a902](https://github.com/wpfleger96/ai-agent-rules/commit/120a9029ab7e103342d8c750973112d467553eba))
+
 ## [0.87.0](https://github.com/wpfleger96/ai-agent-rules/compare/v0.86.0...v0.87.0) (2026-12-22)
 
 
