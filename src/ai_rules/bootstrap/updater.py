@@ -437,8 +437,8 @@ def _fetch_requires_python(
             req.add_header("User-Agent", "ai-rules")
             with urllib.request.urlopen(req, timeout=timeout) as response:
                 data = json.loads(response.read().decode())
-            result = data.get("info", {}).get("requires_python")
-            return result
+            requires_python: str | None = data.get("info", {}).get("requires_python")
+            return requires_python
     except Exception as e:
         logger.debug(
             f"Failed to fetch requires-python for {package_name}=={version}: {e}"
